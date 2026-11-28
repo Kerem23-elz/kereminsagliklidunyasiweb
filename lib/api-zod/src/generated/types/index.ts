@@ -6,7 +6,11 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './apiError';
 export * from './getInstagramFeed502';
+export * from './healthAssistantChatInput';
+export * from './healthAssistantChatMessage';
+export * from './healthAssistantChatMessageRole';
 export * from './healthStatus';
 export * from './instagramFeedPost';
 export * from './instagramFeedResponse';

@@ -39,3 +39,22 @@ export const GetInstagramFeedResponse = zod.object({
 })
 
 
+/**
+ * @summary Stream a general health information answer
+ */
+export const sendHealthAssistantMessageBodyMessagesItemContentMax = 4000;
+
+export const sendHealthAssistantMessageBodyMessagesMax = 12;
+
+
+
+export const SendHealthAssistantMessageBody = zod.object({
+  "messages": zod.array(zod.object({
+  "role": zod.enum(['user', 'assistant']),
+  "content": zod.string().min(1).max(sendHealthAssistantMessageBodyMessagesItemContentMax)
+})).min(1).max(sendHealthAssistantMessageBodyMessagesMax)
+})
+
+export const SendHealthAssistantMessageResponse = zod.unknown()
+
+

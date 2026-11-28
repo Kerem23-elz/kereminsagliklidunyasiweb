@@ -297,3 +297,60 @@ h1,h2,h3,p { margin-top:0; }
  .post-detail-grid { grid-template-columns:1fr;gap:20px; }
  .post-caption-panel { position:static; }
 }
+
+.footer-social,.contact-social-icons { display:flex;align-items:center;gap:10px; }
+.footer-social { padding-bottom:22px; }
+.footer-social a,.contact-social-icons a { width:38px;height:38px;border:1px solid #ffffff45;border-radius:50%;display:grid;place-items:center;color:#f2bd92;text-decoration:none;transition:transform .2s,background .2s,color .2s; }
+.footer-social a:hover,.contact-social-icons a:hover { transform:translateY(-2px);background:#f2bd92;color:#204f43; }
+.contact-social-icons { margin-top:23px; }
+.contact-social-icons a { border-color:#f2bd9270; }
+.assistant-root { position:fixed;z-index:60;right:26px;bottom:24px;display:flex;flex-direction:column;align-items:flex-end;gap:13px;font-family:var(--app-font-sans); }
+.assistant-launcher { min-height:54px;padding:0 20px;border:1px solid #204f43;border-radius:999px;background:#204f43;color:#f5f1e7;box-shadow:0 9px 26px #204f4330;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:700;cursor:pointer;transition:transform .2s,background .2s; }
+.assistant-launcher:hover { transform:translateY(-2px);background:#173e35; }
+.assistant-launcher.is-open { width:52px;padding:0; }
+.assistant-panel { width:min(390px,calc(100vw - 32px));height:min(620px,calc(100dvh - 112px));min-height:380px;display:flex;flex-direction:column;overflow:hidden;background:#f7f4eb;border:1px solid #d4d5c6;box-shadow:0 20px 60px #173e3529;animation:assistant-rise .22s ease-out both; }
+@keyframes assistant-rise { from { opacity:0;transform:translateY(8px) } to { opacity:1;transform:translateY(0) } }
+.assistant-header { display:flex;align-items:center;gap:11px;padding:16px 16px 14px;background:#204f43;color:#f5f1e7; }
+.assistant-mark { width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:#e5ad78;color:#204f43;flex:none; }
+.assistant-header > div:nth-child(2) { flex:1;min-width:0; }
+.assistant-kicker { color:#e6bd99;font-size:9px;font-weight:700;letter-spacing:.13em; }
+.assistant-header h2 { margin:3px 0 0;font-family:var(--app-font-serif);font-size:20px;font-weight:500;line-height:1.1; }
+.assistant-icon-button { width:32px;height:32px;display:grid;place-items:center;background:transparent;border:1px solid #ffffff4d;border-radius:50%;color:#f5f1e7;cursor:pointer; }
+.assistant-icon-button:hover { background:#ffffff18; }
+.assistant-notice { margin:0;padding:11px 15px;background:#eeece1;border-bottom:1px solid #dddccf;color:#58675c;font-size:10px;line-height:1.55; }
+.assistant-log { flex:1;overflow:auto;padding:15px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth; }
+.assistant-welcome { padding:10px 2px 2px;color:#536358; }
+.assistant-welcome > span { color:#bb6b49;font-size:9px;font-weight:700;letter-spacing:.16em; }
+.assistant-welcome > p { margin:8px 0 16px;font-family:var(--app-font-serif);font-size:19px;line-height:1.35;color:#204f43; }
+.assistant-suggestions { display:grid;gap:8px; }
+.assistant-suggestions button { text-align:left;padding:10px 12px;border:1px solid #d2d6c8;border-radius:2px;background:#f7f4eb;color:#526358;font-size:11px;line-height:1.45;cursor:pointer; }
+.assistant-suggestions button:hover { border-color:#8eaa94;background:#eff0e5; }
+.assistant-message { max-width:89%;padding:10px 12px;background:#eeece1;color:#526358;border:1px solid #e0dfd2;align-self:flex-start; }
+.assistant-message.user { background:#204f43;color:#f5f1e7;border-color:#204f43;align-self:flex-end; }
+.assistant-message > span { display:block;font-size:9px;text-transform:uppercase;letter-spacing:.1em;opacity:.72;margin-bottom:5px; }
+.assistant-message p { margin:0;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere; }
+.assistant-stream-status { color:#738074;font-size:10px; }
+.assistant-error { margin:0 14px 8px;padding:10px 11px;border-left:3px solid #bd6847;background:#f3dfd4;color:#754a39;display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:11px;line-height:1.45; }
+.assistant-error button { display:inline-flex;align-items:center;gap:5px;flex:none;border:0;background:transparent;color:#754a39;text-decoration:underline;text-underline-offset:2px;font-size:10px;font-weight:700;cursor:pointer; }
+.assistant-form { padding:11px 13px 12px;background:#eeece1;border-top:1px solid #d8d8ca; }
+.assistant-form textarea { display:block;width:100%;min-height:54px;max-height:130px;resize:vertical;border:1px solid #c9cdbf;border-radius:2px;padding:10px 11px;background:#faf8f0;color:#204f43;font-size:12px;line-height:1.5;outline:none; }
+.assistant-form textarea:focus { border-color:#597a67;box-shadow:0 0 0 3px #66816b22; }
+.assistant-form-bottom { display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px;color:#758074;font-size:9px; }
+.assistant-form-bottom button { width:34px;height:34px;border:0;border-radius:50%;display:grid;place-items:center;background:#204f43;color:#f5f1e7;cursor:pointer; }
+.assistant-form-bottom button:hover:not(:disabled) { background:#173e35; }
+.assistant-form-bottom button:disabled { opacity:.48;cursor:not-allowed; }
+.assistant-pulse { width:11px;height:11px;border:2px solid #f5f1e7;border-right-color:transparent;border-radius:50%;animation:assistant-turn .7s linear infinite; }
+@keyframes assistant-turn { to { transform:rotate(360deg); } }
+.sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+button:focus-visible,a:focus-visible,textarea:focus-visible { outline:3px solid #d47a50;outline-offset:3px; }
+@media(max-width:480px) {
+ .assistant-root { right:14px;bottom:14px;gap:9px; }
+ .assistant-launcher { min-height:50px;padding:0 17px; }
+ .assistant-panel { width:calc(100vw - 28px);height:min(590px,calc(100dvh - 84px));min-height:340px; }
+ .footer-social a,.contact-social-icons a { width:42px;height:42px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .assistant-panel { animation:none; }
+ .assistant-pulse { animation:none; }
+ .assistant-log { scroll-behavior:auto; }
+}

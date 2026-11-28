@@ -6,28 +6,34 @@
  * OpenAPI spec version: 0.1.0
  */
 import {
+  useMutation,
   useQuery
 } from '@tanstack/react-query';
 import type {
   DataTag,
   DefinedInitialDataOptions,
   DefinedUseQueryResult,
+  MutationFunction,
   QueryClient,
   QueryFunction,
   QueryKey,
   UndefinedInitialDataOptions,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult
 } from '@tanstack/react-query';
 
 import type {
+  ApiError,
   GetInstagramFeed502,
+  HealthAssistantChatInput,
   HealthStatus,
   InstagramFeedResponse
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
-import type { ErrorType } from '../custom-fetch';
+import type { ErrorType , BodyType } from '../custom-fetch';
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -256,4 +262,92 @@ export function useGetInstagramFeed<TData = Awaited<ReturnType<typeof getInstagr
 
 
 
+
+export const getSendHealthAssistantMessageUrl = () => {
+
+
+
+
+  return `/api/health-assistant/chat`
+}
+
+/**
+ * @summary Stream a general health information answer
+ */
+export const sendHealthAssistantMessage = async (healthAssistantChatInput: HealthAssistantChatInput, options?: Parameters<typeof customFetch>[1]): Promise<unknown> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<unknown>(getSendHealthAssistantMessageUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(healthAssistantChatInput)
+  }
+);}
+
+
+
+
+
+export const getSendHealthAssistantMessageMutationKey = () => ['sendHealthAssistantMessage'] as const;
+
+export const getSendHealthAssistantMessageMutationOptions = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendHealthAssistantMessage>>, TError,SendHealthAssistantMessageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof sendHealthAssistantMessage>>, TError,SendHealthAssistantMessageMutationVariables, TContext> => {
+
+const mutationKey = getSendHealthAssistantMessageMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof sendHealthAssistantMessage>>, SendHealthAssistantMessageMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  sendHealthAssistantMessage(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SendHealthAssistantMessageMutationResult = NonNullable<Awaited<ReturnType<typeof sendHealthAssistantMessage>>>
+    export type SendHealthAssistantMessageMutationBody = BodyType<HealthAssistantChatInput>
+    export type SendHealthAssistantMessageMutationError = ErrorType<ApiError>
+    export type SendHealthAssistantMessageMutationVariables = {data: BodyType<HealthAssistantChatInput>}
+
+    /**
+ * @summary Stream a general health information answer
+ */
+export const useSendHealthAssistantMessage = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendHealthAssistantMessage>>, TError,SendHealthAssistantMessageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof sendHealthAssistantMessage>>,
+        TError,
+        SendHealthAssistantMessageMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSendHealthAssistantMessageMutationOptions(options), queryClient);
+    }
 

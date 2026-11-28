@@ -44,6 +44,35 @@ export interface InstagramFeedResponse {
   dataLimitations: string[];
 }
 
+export type HealthAssistantChatMessageRole = typeof HealthAssistantChatMessageRole[keyof typeof HealthAssistantChatMessageRole];
+
+
+export const HealthAssistantChatMessageRole = {
+  user: 'user',
+  assistant: 'assistant',
+} as const;
+
+export interface HealthAssistantChatMessage {
+  role: HealthAssistantChatMessageRole;
+  /**
+     * @minLength 1
+     * @maxLength 4000
+     */
+  content: string;
+}
+
+export interface HealthAssistantChatInput {
+  /**
+     * @minItems 1
+     * @maxItems 12
+     */
+  messages: HealthAssistantChatMessage[];
+}
+
+export interface ApiError {
+  error: string;
+}
+
 export type GetInstagramFeed502 = {
   error: string;
 };

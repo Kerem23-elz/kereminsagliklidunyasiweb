@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Kerem'in Sağlıklı Dünyası"
+description = "Kerem'in Sağlıklı Dünyası için Türkçe sağlık ve yaşam rehberi web sitesi; hakkında bilgisi, Instagram paylaşımları, rehber yazıları ve iletişim formu."
+version = "1.0.0"
+id = "artifacts/kerem-saglikli-dunya"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22122
+
+[services.development]
+run = "pnpm --filter @workspace/kerem-saglikli-dunya run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/kerem-saglikli-dunya", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/kerem-saglikli-dunya/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22122"
+BASE_PATH = "/"

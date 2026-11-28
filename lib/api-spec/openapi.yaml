@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: instagram
+    description: Instagram RSS content
 paths:
   /healthz:
     get:
@@ -24,6 +26,29 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /instagram-feed:
+    get:
+      operationId: getInstagramFeed
+      tags: [instagram]
+      summary: Get recent Instagram content from RSS
+      description: Returns the complete captions and media URLs exposed by the configured RSS feed. Engagement metrics and Instagram media type are not supplied by this source.
+      responses:
+        "200":
+          description: Feed contents
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InstagramFeedResponse"
+        "502":
+          description: The RSS source could not be reached or parsed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                required: [error]
 components:
   schemas:
     HealthStatus:
@@ -33,4 +58,66 @@ components:
           type: string
       required:
         - status
+    InstagramFeedPost:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        caption:
+          type: string
+        permalink:
+          type: string
+          format: uri
+        mediaUrls:
+          type: array
+          items:
+            type: string
+            format: uri
+        mediaType:
+          type: ["string", "null"]
+          description: The RSS source does not identify whether this is a post, Reel, or carousel.
+        likeCount:
+          type: ["integer", "null"]
+          description: The RSS source does not provide like counts.
+        commentCount:
+          type: ["integer", "null"]
+          description: The RSS source does not provide comment counts.
+        comments:
+          type: ["array", "null"]
+          items:
+            type: string
+          description: The RSS source does not provide comments.
+      required:
+        - id
+        - title
+        - caption
+        - permalink
+        - mediaUrls
+        - mediaType
+        - likeCount
+        - commentCount
+        - comments
+    InstagramFeedResponse:
+      type: object
+      properties:
+        source:
+          type: string
+        fetchedAt:
+          type: string
+          format: date-time
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/InstagramFeedPost"
+        dataLimitations:
+          type: array
+          items:
+            type: string
+      required:
+        - source
+        - fetchedAt
+        - items
+        - dataLimitations
 

@@ -1,32 +1,43 @@
-import { type ReactNode, useEffect, useState, useRef, type FormEvent, type KeyboardEvent } from 'react';
+﻿import { type ReactNode, useEffect, useState, useRef, type FormEvent, type KeyboardEvent } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { ArrowRight, ArrowUpRight, CircleAlert, Leaf, Menu, X, Send, MessageCircle, RotateCcw, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CircleAlert, Leaf, Menu, X, Send, MessageCircle, RotateCcw, Mail, User as UserIcon, Paperclip } from 'lucide-react';
 import { SiFacebook, SiInstagram } from 'react-icons/si';
 import { Link, Route, Switch, useLocation, useParams, Router as WouterRouter } from 'wouter';
 import { getGetInstagramFeedQueryKey, useGetInstagramFeed } from '@workspace/api-client-react';
+import { getModel, predict, type HistoryTurn } from '@/ai/model';
+import { logMessage, fetchHistory } from '@/ai/persistence';
+import { webLookup } from '@/ai/web';
+import { AuthProvider, useAuth } from '@/auth/auth-context';
+import { AuthPage } from '@/pages/auth-page';
+import { AccountPage } from '@/pages/account-page';
+import { AdminPage } from '@/pages/admin-page';
 
 const queryClient = new QueryClient();
 const instagram = 'https://www.instagram.com/kereminsagliklidunyasi';
 const pageMeta: Record<string, { title: string; description: string }> = {
   '/': { title: "Kerem'in Sağlıklı Dünyası | Küçük adımlarla iyi yaşam", description: 'Günlük hayata uyarlanabilir sağlık ve iyi yaşam fikirleri. Küçük adımlarla, kendine iyi gelen bir rutin kur.' },
-  '/hakkimda': { title: 'Hakkımda | Kerem’in Sağlıklı Dünyası', description: 'Kerem’in Sağlıklı Dünyası projesinin yaklaşımını ve ne için var olduğunu keşfet.' },
-  '/rehber': { title: 'İyi Yaşam Rehberi | Kerem’in Sağlıklı Dünyası', description: 'Dengeli beslenme, hareket, uyku ve günlük alışkanlıklar üzerine genel bilgilendirici rehber.' },
-  '/iletisim': { title: 'İletişim | Kerem’in Sağlıklı Dünyası', description: 'Kerem’in Sağlıklı Dünyası ile iletişime geç. E-posta uygulamanda hazır bir taslak oluştur.' },
+  '/hakkimda': { title: 'Hakkımda | Kerem'in Sağlıklı Dünyası', description: 'Kerem'in Sağlıklı Dünyası projesinin yaklaşımını ve ne için var olduğunu keşfet.' },
+  '/rehber': { title: 'İyi Yaşam Rehberi | Kerem'in Sağlıklı Dünyası', description: 'Dengeli beslenme, hareket, uyku ve günlük alışkanlıklar üzerine genel bilgilendirici rehber.' },
+  '/iletisim': { title: 'İletişim | Kerem'in Sağlıklı Dünyası', description: 'Kerem'in Sağlıklı Dünyası ile iletişime geç. Mesajın doğrudan sahiplerine iletilir.' },
+  '/giris': { title: 'Giriş yap | Sağlıklı Yaşam ID', description: 'Sağlıklı Yaşam ID ile giriş yap veya yeni hesap oluştur.' },
+  '/hesap': { title: 'Hesabım | Sağlıklı Yaşam ID', description: 'Hesap bilgilerini ve asistan tercihlerini yönet.' },
+  '/admin': { title: 'Admin paneli', description: 'Yönetim paneli.' },
 };
 
 function Brand() {
   return <Link href="/" className="brand" data-testid="link-brand-home" aria-label="Kerem'in Sağlıklı Dünyası ana sayfa">
-    <img className="brand-logo" src="/kerem-logo.png" alt="Kerem’in Sağlıklı Dünyası logosu" data-testid="img-brand-logo" />
-    <span className="brand-copy"><strong>Kerem’in Sağlıklı Dünyası</strong><small>İyi yaşam, küçük adımlar</small></span>
+    <img className="brand-logo" src="/kerem-logo.png" alt="Kerem'in Sağlıklı Dünyası logosu" data-testid="img-brand-logo" />
+    <span className="brand-copy"><strong>Kerem'in Sağlıklı Dünyası</strong><small>İyi yaşam, küçük adımlar</small></span>
   </Link>;
 }
 
 function Header() {
   const [path] = useLocation();
   const [open, setOpen] = useState(false);
+  const { user } = useAuth();
   const links = [
     { href: '/', label: 'Ana sayfa', id: 'home' },
     { href: '/hakkimda', label: 'Hakkımda', id: 'about' },
@@ -41,6 +52,18 @@ function Header() {
       </button>
       <nav id="primary-navigation" className={`nav-links${open ? ' is-open' : ''}`} aria-label="Ana gezinme" data-testid="nav-primary">
         {links.map((item) => <Link key={item.id} href={item.href} className={item.id === 'contact' ? 'nav-contact' : ''} aria-current={path === item.href ? 'page' : undefined} onClick={() => setOpen(false)} data-testid={`link-nav-${item.id}`}>{item.label}</Link>)}
+        {user ? (
+          <Link href="/hesap" className="nav-user" onClick={() => setOpen(false)} data-testid="link-nav-account">
+            {user.avatarDataUrl
+              ? <img src={user.avatarDataUrl} alt="" style={{ width: 24, height: 24, borderRadius: '50%', objectFit: 'cover' }} />
+              : <UserIcon size={16} aria-hidden="true" />}
+            <span>#{user.id}</span>
+          </Link>
+        ) : (
+          <Link href="/giris" className="nav-user" onClick={() => setOpen(false)} data-testid="link-nav-login">
+            <UserIcon size={16} aria-hidden="true" /> Giriş
+          </Link>
+        )}
       </nav>
     </div>
   </header>;
@@ -50,7 +73,7 @@ function Footer() {
   return <footer className="site-footer">
     <div className="container-wide">
       <div className="footer-top">
-        <div className="footer-brand" data-testid="text-footer-brand">Kerem’in Sağlıklı Dünyası
+        <div className="footer-brand" data-testid="text-footer-brand">Kerem'in Sağlıklı Dünyası
           <p>İyi yaşamı büyük hedeflere değil, günlük hayattaki küçük ve sürdürülebilir adımlara yaklaştırmak için.</p>
         </div>
         <nav className="footer-links" aria-label="Alt gezinme">
@@ -60,10 +83,10 @@ function Footer() {
       </div>
       <div className="footer-social" aria-label="Sosyal medya ve e-posta" data-testid="group-footer-social">
         <a href="mailto:kereminsagliklidunyasi@gmail.com,keremdemir.krmdmr@gmail.com" aria-label="İki e-posta adresine e-posta gönder" data-testid="link-footer-email"><Mail size={18} aria-hidden="true" /></a>
-        <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram’da Kerem’in Sağlıklı Dünyası" data-testid="link-footer-instagram-icon"><SiInstagram size={18} aria-hidden="true" /></a>
-        <a href="https://www.facebook.com/kereminsagliklidunyasi" target="_blank" rel="noopener noreferrer" aria-label="Facebook’ta Kerem’in Sağlıklı Dünyası" data-testid="link-footer-facebook"><SiFacebook size={18} aria-hidden="true" /></a>
+        <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram'da Kerem'in Sağlıklı Dünyası" data-testid="link-footer-instagram-icon"><SiInstagram size={18} aria-hidden="true" /></a>
+        <a href="https://www.facebook.com/kereminsagliklidunyasi" target="_blank" rel="noopener noreferrer" aria-label="Facebook'ta Kerem'in Sağlıklı Dünyası" data-testid="link-footer-facebook"><SiFacebook size={18} aria-hidden="true" /></a>
       </div>
-      <div className="footer-bottom"><span>© {new Date().getFullYear()} Kerem’in Sağlıklı Dünyası</span><span>Bilgilendirme amaçlıdır; kişisel sağlık danışmanlığı değildir.</span></div>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} Kerem'in Sağlıklı Dünyası</span><span>Bilgilendirme amaçlıdır; kişisel sağlık danışmanlığı değildir.</span></div>
     </div>
   </footer>;
 }
@@ -111,16 +134,16 @@ function PostDetail() {
   return <Layout>
     <article className="post-detail-wrap container-wide" data-testid={`article-post-detail-${post.id}`}>
       <Link href="/" className="back-link" data-testid="link-post-back"><ArrowRight size={15} /> Tüm paylaşımlar</Link>
-      <header className="post-detail-heading"><div className="eyebrow">Instagram paylaşımı</div><h1 className="page-heading">{post.title || 'Paylaşım'}</h1><a className="button-primary" href={post.permalink} target="_blank" rel="noopener noreferrer" data-testid={`button-open-instagram-${post.id}`}>Instagram’da bu paylaşımı aç <ArrowUpRight size={15} /></a></header>
+      <header className="post-detail-heading"><div className="eyebrow">Instagram paylaşımı</div><h1 className="page-heading">{post.title || 'Paylaşım'}</h1><a className="button-primary" href={post.permalink} target="_blank" rel="noopener noreferrer" data-testid={`button-open-instagram-${post.id}`}>Instagram'da bu paylaşımı aç <ArrowUpRight size={15} /></a></header>
       <div className="post-detail-grid">
         <div className="post-media-column" data-testid={`gallery-post-media-${post.id}`}>
           {post.mediaUrls?.length ? post.mediaUrls.map((url, index) => <figure className="post-media" key={`${url}-${index}`} data-testid={`media-post-${post.id}-${index + 1}`}>
             <img src={url} alt={`${post.title || 'Instagram paylaşımı'} — medya ${index + 1}`} loading="lazy" />
             <figcaption>Medya {index + 1} / {post.mediaUrls.length}</figcaption>
-          </figure>) : <div className="media-unavailable" data-testid={`status-media-unavailable-${post.id}`}><span>Medya bağlantısı bulunmuyor</span><small>Kaynak bu paylaşım için görüntülenebilir medya URL’si sağlamadı.</small></div>}
+          </figure>) : <div className="media-unavailable" data-testid={`status-media-unavailable-${post.id}`}><span>Medya bağlantısı bulunmuyor</span><small>Kaynak bu paylaşım için görüntülenebilir medya URL'si sağlamadı.</small></div>}
         </div>
         <aside className="post-caption-panel">
-          <span className="post-index">PAYLAŞIM METNİ</span><h2>Kerem’den not</h2>
+          <span className="post-index">PAYLAŞIM METNİ</span><h2>Kerem'den not</h2>
           <div className="full-caption" data-testid={`text-post-caption-${post.id}`}>{post.caption}</div>
         </aside>
       </div>
@@ -145,7 +168,7 @@ function Home() {
     </section>
     <section className="posts-section">
       <div className="container-wide">
-        <div className="section-head"><div><div className="eyebrow">Instagram’dan</div><h2 style={{ marginTop: 13 }}>Paylaşımlar</h2></div></div>
+        <div className="section-head"><div><div className="eyebrow">Instagram'dan</div><h2 style={{ marginTop: 13 }}>Paylaşımlar</h2></div></div>
         <PostCards />
         <p className="actions" style={{ margin: '22px 0 0' }}><a className="button-quiet" href={instagram} target="_blank" rel="noopener noreferrer" data-testid="link-instagram-profile">Instagram profilini gör <ArrowUpRight size={15} /></a></p>
       </div>
@@ -169,17 +192,32 @@ function Home() {
 function About() {
   return <Layout>
     <section className="page-intro container-wide">
-      <div className="eyebrow">Hakkımızda</div><h1 className="page-heading">İyi yaşamı, hayatın içinden konuşalım.</h1>
-      <p className="page-lede">Kerem’in Sağlıklı Dünyası, günlük sağlık ve iyi yaşam konularını daha anlaşılır, uygulanabilir ve insana yakın bir dille paylaşmak için yola çıkmış bir içerik projesi.</p>
+      <div className="eyebrow">Hakkımda</div><h1 className="page-heading">Merhaba, ben Kerem!</h1>
+      <p className="page-lede">Kerem'in Sağlıklı Dünyası, sağlık ve iyi yaşam konularını çocukların ve ailelerin anlayabileceği bir dille paylaşmak için kurduğum bir içerik projesi.</p>
     </section>
     <section className="about-layout container-wide">
-      <aside className="about-stamp" data-testid="card-about-principle"><small>Bu alanın fikri</small><strong>Her gün yeniden başlayabilirsin.</strong><Leaf size={26} color="#e6ad78" aria-hidden="true" /></aside>
+      <aside className="about-profile" data-testid="card-about-profile">
+        <img src="/kerem-profil.webp" alt="Kerem Demir" className="about-profile-photo" />
+        <strong>Kerem Demir</strong>
+        <small>Sağlıklı Yaşam Meraklısı</small>
+        <Leaf size={22} color="#e6ad78" aria-hidden="true" style={{ marginTop: 8 }} />
+      </aside>
       <div className="about-copy">
-        <h2>Küçük adımlara yer açıyoruz.</h2>
-        <p>Sağlıklı yaşam bazen büyük kararlarla anılıyor. Oysa günlük hayatta kendine ayırdığın kısa bir mola, biraz hareket etmek ya da öğünlerine farklı seçenekler eklemek de bu yolculuğun parçası olabilir.</p>
-        <p>Bu sayfa; beslenme, hareket, uyku ve gündelik alışkanlıklar üzerine genel bilgi ve fikirleri bir araya getirir. Amacımız reçete vermek değil, kendi yaşamına uygun sorular sorman için sakin bir başlangıç noktası sunmak.</p>
-        <div className="about-note" data-testid="text-about-boundary">Bu proje, herhangi bir mesleki unvan veya kişisel sağlık danışmanlığı iddiası taşımaz. İçerikler genel bilgilendirme içindir; kişisel sağlık konularında sağlık profesyoneline danış.</div>
-        <p style={{ marginTop: 24 }}>Bu topluluğun bir parçası olmak, paylaşımları takip etmek ya da bir fikir iletmek istersen Instagram’da <a href={instagram} target="_blank" rel="noopener noreferrer" data-testid="link-about-instagram">@kereminsagliklidunyasi</a> hesabını bulabilirsin.</p>
+        <h2>Benim hakkımda</h2>
+        <p>Ben Kerem — küçük bir çocuğum ve sağlıklı yaşam konularına gerçekten merak duyuyorum. Beslenme, hareket, uyku ve günlük alışkanlıkların hayatımızı nasıl daha iyi hale getirebileceğini araştırıyorum ve öğrendiklerimi burada paylaşıyorum.</p>
+        <p>Bu projeyi başlatmamın sebebi, sağlıklı yaşamın sadece yetişkinlere değil, her yaştan insana hitap etmesi gerektiğine inanmam. Küçük adımlarla büyük değişimler mümkün!</p>
+
+        <div className="about-supervisors" data-testid="card-about-supervisors">
+          <span className="eyebrow" style={{ fontSize: 9, letterSpacing: '.12em', color: '#758074' }}>TIBBİ DENETİM</span>
+          <p style={{ margin: '8px 0 4px', fontSize: 13, color: '#526358' }}>Bu sitenin içerikleri, uzman hekim ebeveynlerim tarafından denetlenmektedir:</p>
+          <ul style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 4 }}>
+            <li><strong>Uzm. Dr. Mustafa Volkan Demir</strong></li>
+            <li><strong>Uzm. Dr. Tuba Öztürk Demir</strong></li>
+          </ul>
+        </div>
+
+        <div className="about-note" data-testid="text-about-boundary">Bu proje, kişisel sağlık danışmanlığı iddiası taşımaz. İçerikler genel bilgilendirme içindir; kişisel sağlık konularında bir sağlık profesyoneline danışmak önemlidir.</div>
+        <p style={{ marginTop: 24 }}>Paylaşımları takip etmek ya da bir fikir iletmek istersen Instagram'da <a href={instagram} target="_blank" rel="noopener noreferrer" data-testid="link-about-instagram">@kereminsagliklidunyasi</a> hesabını bulabilirsin.</p>
       </div>
     </section>
   </Layout>;
@@ -210,27 +248,43 @@ function Guide() {
 
 function Contact() {
   const [status, setStatus] = useState<{ type: 'error' | 'success'; message: string } | null>(null);
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const [busy, setBusy] = useState(false);
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
     const data = new FormData(form);
-    const name = String(data.get('name') || '').trim();
-    const email = String(data.get('email') || '').trim();
-    const subject = String(data.get('subject') || '').trim();
-    const message = String(data.get('message') || '').trim();
-    if (!name || !email || !subject || !message) {
+    const payload = {
+      name: String(data.get('name') || '').trim(),
+      email: String(data.get('email') || '').trim(),
+      subject: String(data.get('subject') || '').trim(),
+      message: String(data.get('message') || '').trim(),
+      website: String(data.get('website') || ''), // honeypot
+    };
+    if (!payload.name || !payload.email || !payload.subject || !payload.message) {
       setStatus({ type: 'error', message: 'Lütfen tüm alanları doldur.' });
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setStatus({ type: 'error', message: 'Lütfen geçerli bir e-posta adresi yaz.' });
-      return;
+    setBusy(true);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json().catch(() => ({})) as { ok?: boolean; emailed?: boolean; note?: string; error?: string };
+      if (!response.ok) {
+        setStatus({ type: 'error', message: result.error || 'Mesaj gönderilemedi.' });
+        return;
+      }
+      setStatus({ type: 'success', message: result.note || 'Mesajın iletildi. Teşekkürler!' });
+      form.reset();
+    } catch {
+      setStatus({ type: 'error', message: 'Bağlantı sorunu. Lütfen biraz sonra tekrar dene.' });
+    } finally {
+      setBusy(false);
     }
-    const body = `Ad: ${name}\nE-posta: ${email}\n\nMesaj:\n${message}`;
-    const mailto = `mailto:kereminsagliklidunyasi@gmail.com,keremdemir.krmdmr@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus({ type: 'success', message: 'E-posta uygulaman açılmalı. Taslağı kontrol edip göndermek için e-posta uygulamanda ayrıca “Gönder” düğmesine basman gerekir.' });
-    window.location.href = mailto;
   }
   return <Layout>
     <section className="page-intro container-wide">
@@ -243,13 +297,13 @@ function Contact() {
         <div className="email-links">
           <a href="mailto:kereminsagliklidunyasi@gmail.com" data-testid="link-email-community">kereminsagliklidunyasi@gmail.com</a>
           <a href="mailto:keremdemir.krmdmr@gmail.com" data-testid="link-email-kerem">keremdemir.krmdmr@gmail.com</a>
-          <a href={instagram} target="_blank" rel="noopener noreferrer" data-testid="link-contact-instagram">Instagram’da @kereminsagliklidunyasi <ArrowUpRight size={13} /></a>
-          <a href="https://www.facebook.com/kereminsagliklidunyasi" target="_blank" rel="noopener noreferrer" data-testid="link-contact-facebook">Facebook’ta Kerem’in Sağlıklı Dünyası <ArrowUpRight size={13} /></a>
+          <a href={instagram} target="_blank" rel="noopener noreferrer" data-testid="link-contact-instagram">Instagram'da @kereminsagliklidunyasi <ArrowUpRight size={13} /></a>
+          <a href="https://www.facebook.com/kereminsagliklidunyasi" target="_blank" rel="noopener noreferrer" data-testid="link-contact-facebook">Facebook'ta Kerem'in Sağlıklı Dünyası <ArrowUpRight size={13} /></a>
         </div>
         <div className="contact-social-icons" aria-label="Sosyal medya ve e-posta">
           <a href="mailto:kereminsagliklidunyasi@gmail.com,keremdemir.krmdmr@gmail.com" aria-label="İki e-posta adresine e-posta gönder" data-testid="link-contact-email-icon"><Mail size={19} aria-hidden="true" /></a>
-          <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram’da Kerem’in Sağlıklı Dünyası" data-testid="link-contact-instagram-icon"><SiInstagram size={19} aria-hidden="true" /></a>
-          <a href="https://www.facebook.com/kereminsagliklidunyasi" target="_blank" rel="noopener noreferrer" aria-label="Facebook’ta Kerem’in Sağlıklı Dünyası" data-testid="link-contact-facebook-icon"><SiFacebook size={19} aria-hidden="true" /></a>
+          <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram'da Kerem'in Sağlıklı Dünyası" data-testid="link-contact-instagram-icon"><SiInstagram size={19} aria-hidden="true" /></a>
+          <a href="https://www.facebook.com/kereminsagliklidunyasi" target="_blank" rel="noopener noreferrer" aria-label="Facebook'ta Kerem'in Sağlıklı Dünyası" data-testid="link-contact-facebook-icon"><SiFacebook size={19} aria-hidden="true" /></a>
         </div>
       </aside>
       <div className="form-panel">
@@ -259,10 +313,11 @@ function Contact() {
             <div className="field"><label htmlFor="contact-email">E-posta adresin</label><input id="contact-email" name="email" type="email" autoComplete="email" required placeholder="ornek@eposta.com" data-testid="input-contact-email" /></div>
             <div className="field full"><label htmlFor="contact-subject">Konu</label><input id="contact-subject" name="subject" required minLength={2} placeholder="Mesajının konusu" data-testid="input-contact-subject" /></div>
             <div className="field full"><label htmlFor="contact-message">Mesajın</label><textarea id="contact-message" name="message" required minLength={5} placeholder="Aklındakileri buraya yaz..." data-testid="input-contact-message" /></div>
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" style={{ position: 'absolute', left: '-9999px' }} aria-hidden="true" />
           </div>
-          <p className="form-help">Gönder düğmesi mesajı doğrudan iletmez. E-posta uygulaman açılır ve alıcılar ile mesaj içeriği taslağa eklenir; göndermek için uygulamanda ayrıca onay vermen gerekir.</p>
+          <p className="form-help">Mesajın doğrudan sahiplerin iki e-postasına iletilir ve panele düşer. Ayrıca bir cihaz işlemi gerekmez.</p>
           {status && <p className={status.type === 'error' ? 'form-error' : 'form-status'} role="status" data-testid={`status-contact-${status.type}`}>{status.message}</p>}
-          <button type="submit" className="button-primary" data-testid="button-contact-submit">E-posta taslağı oluştur <ArrowRight size={15} /></button>
+          <button type="submit" className="button-primary" disabled={busy} data-testid="button-contact-submit">{busy ? 'Gönderiliyor…' : 'Mesajı gönder'} <ArrowRight size={15} /></button>
         </form>
       </div>
     </section>
@@ -280,7 +335,7 @@ function NotFoundPage() {
 
 function Router() {
   const [location] = useLocation();
-  const current = location.startsWith('/paylasim/') ? { title: 'Instagram paylaşımı | Kerem’in Sağlıklı Dünyası', description: 'Kerem’in Sağlıklı Dünyası Instagram paylaşımının tam metni ve kaynak medyası.' } : pageMeta[location] ?? { title: 'Sayfa bulunamadı | Kerem’in Sağlıklı Dünyası', description: 'Aradığın sayfa bulunamadı.' };
+  const current = location.startsWith('/paylasim/') ? { title: 'Instagram paylaşımı | Kerem'in Sağlıklı Dünyası', description: 'Kerem'in Sağlıklı Dünyası Instagram paylaşımının tam metni ve kaynak medyası.' } : pageMeta[location] ?? { title: 'Sayfa bulunamadı | Kerem'in Sağlıklı Dünyası', description: 'Aradığın sayfa bulunamadı.' };
   useEffect(() => {
     document.title = current.title;
     const description = document.querySelector('meta[name="description"]');
@@ -297,6 +352,9 @@ function Router() {
       <Route path="/rehber" component={Guide} />
       <Route path="/iletisim" component={Contact} />
       <Route path="/paylasim/:id" component={PostDetail} />
+      <Route path="/giris"><Layout><AuthPage /></Layout></Route>
+      <Route path="/hesap"><Layout><AccountPage /></Layout></Route>
+      <Route path="/admin"><Layout><AdminPage /></Layout></Route>
       <Route component={NotFoundPage} />
     </Switch>
   </RoutedErrorBoundary>;
@@ -307,7 +365,8 @@ function RoutedErrorBoundary({ children }: { children: ReactNode }) {
   return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>;
 }
 
-type ChatMessage = { role: 'user' | 'assistant'; content: string };
+type ChatAttachment = { dataUrl: string; type: 'image' | 'file'; name: string };
+type ChatMessage = { role: 'user' | 'assistant'; content: string; intentTag?: string; attachment?: ChatAttachment };
 
 function HealthAssistant() {
   const [open, setOpen] = useState(false);
@@ -317,78 +376,111 @@ function HealthAssistant() {
   const [error, setError] = useState('');
   const [retryText, setRetryText] = useState('');
   const [liveText, setLiveText] = useState('');
+  const [attachment, setAttachment] = useState<ChatAttachment | null>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const controllerRef = useRef<AbortController | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const { user } = useAuth();
 
   useEffect(() => {
     if (open) logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: 'smooth' });
   }, [messages, liveText, open]);
 
+  // Sayfa açıldığında daha önce bu cihazda yapılmış sohbeti geri yükle.
+  useEffect(() => {
+    let cancelled = false;
+    void fetchHistory().then(items => {
+      if (cancelled || !items.length) return;
+      setMessages(items.map(item => ({
+        role: item.role,
+        content: item.content,
+        intentTag: item.intentTag ?? undefined,
+      })));
+    });
+    return () => { cancelled = true; };
+  }, []);
+
   async function submitMessage(text: string) {
     const content = text.trim().slice(0, 4000);
-    if (!content || streaming) return;
+    if ((!content && !attachment) || streaming) return;
     setDraft('');
     setError('');
     setRetryText(content);
-    const nextMessages = [...messages, { role: 'user' as const, content }];
+    const currentAttachment = attachment;
+    setAttachment(null);
+    const userMessage: ChatMessage = {
+      role: 'user',
+      content: content || (currentAttachment ? `(${currentAttachment.type === 'image' ? 'görsel' : 'dosya'} eklendi: ${currentAttachment.name})` : ''),
+      attachment: currentAttachment ?? undefined,
+    };
+    const nextMessages = [...messages, userMessage];
     setMessages(nextMessages);
     setStreaming(true);
     setLiveText('');
     const assistantIndex = nextMessages.length;
     setMessages([...nextMessages, { role: 'assistant', content: '' }]);
-    const requestMessages = nextMessages.slice(-12);
     const controller = new AbortController();
     controllerRef.current = controller;
     try {
-      const response = await fetch('/api/health-assistant/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-        body: JSON.stringify({ messages: requestMessages }),
-        signal: controller.signal,
+      // Model sayfa açılırken eğitiliyor; ilk çağrıda cache'lenir.
+      const model = getModel();
+      // Son 6 turu konuşma bağlamı olarak geçir (bellek + takip sorusu desteği).
+      const history: HistoryTurn[] = messages.slice(-6).map(m => ({
+        role: m.role,
+        content: m.content,
+        intentTag: m.intentTag,
+      }));
+      const personal = user ? { name: user.name, preferences: user.preferences as { yas?: string; hedefler?: string; alerjiler?: string; notlar?: string } } : undefined;
+      const prediction = predict(model, content || userMessage.content, history, personal);
+      let answer = prediction.response;
+      if (currentAttachment?.type === 'image') {
+        answer = `Görseli görebiliyorum (önizleme olarak). İçeriği tıbbi olarak yorumlamak için bir uzmana göstermek en doğrusu. Yine de sorunu tarif edersen yardımcı olmaya çalışırım.\n\n${answer}`;
+      }
+
+      // Yerel model emin değilse internetten (Wikipedia TR) özet çek.
+      if (prediction.shouldWebLookup) {
+        const web = await webLookup(content, controller.signal).catch(() => null);
+        if (web) {
+          answer = `Yerel bilgi havuzunda tam karşılığı yok, Wikipedia özeti:\n\n${web.text}\n\nKaynak: ${web.title} — ${web.source}\n\nBu bilgi genel bir ansiklopedi özetidir; sağlık kararları için bir profesyonele danışmak önemli.`;
+        }
+      }
+
+      // Kullanıcının mesajına tespit edilen intent'i etiketle (sonraki tur için bağlam).
+      setMessages(current => current.map((item, index) =>
+        index === assistantIndex - 1 ? { ...item, intentTag: prediction.intent.tag } : item,
+      ));
+
+      // Veri tabanına kaydet: kullanıcı mesajı + asistan yanıtı (fire-and-forget).
+      logMessage({
+        role: 'user',
+        content: userMessage.content,
+        intentTag: prediction.intent.tag,
+        attachmentDataUrl: currentAttachment?.dataUrl,
+        attachmentType: currentAttachment?.type,
+        attachmentName: currentAttachment?.name,
       });
-      if (!response.ok) {
-        let message = 'Yanıt alınamadı. Lütfen yeniden dene.';
-        try {
-          const payload = await response.json() as { error?: string };
-          if (payload.error) message = payload.error;
-        } catch { /* Keep the accessible fallback message. */ }
-        throw new Error(message);
+      logMessage({
+        role: 'assistant',
+        content: answer,
+        intentTag: prediction.intent.tag,
+        confidence: prediction.confidence,
+        isFallback: prediction.isFallback,
+        usedContext: prediction.usedContext,
+      });
+
+      // Doğal bir "yazıyor" hissi için yanıtı kelime kelime akıtalım.
+      const words = answer.split(/(\s+)/);
+      let accumulated = '';
+      for (const word of words) {
+        if (controller.signal.aborted) return;
+        accumulated += word;
+        setLiveText(word);
+        setMessages(current => current.map((item, index) =>
+          index === assistantIndex ? { ...item, content: accumulated, intentTag: prediction.intent.tag } : item,
+        ));
+        // Kelimeler arasında 18–40 ms rastgele bekle.
+        await new Promise(resolve => setTimeout(resolve, 18 + Math.random() * 22));
       }
-      if (!response.body) throw new Error('Yanıt akışı başlatılamadı. Lütfen yeniden dene.');
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = '';
-      let answer = '';
-      let done = false;
-      const consumeLine = (line: string) => {
-        if (!line.startsWith('data:')) return;
-        const payload = line.slice(5).trim();
-        if (!payload) return;
-        try {
-          const event = JSON.parse(payload) as { content?: string; done?: boolean; error?: string };
-          if (event.content) {
-            answer += event.content;
-            setLiveText(event.content);
-            setMessages(current => current.map((item, index) => index === assistantIndex ? { ...item, content: answer } : item));
-          }
-          if (event.done) done = true;
-          if (event.error) throw new Error(event.error);
-        } catch (parseError) {
-          if (parseError instanceof Error && parseError.message !== 'Unexpected end of JSON input') throw parseError;
-        }
-      };
-      while (!done) {
-        const { value, done: streamEnded } = await reader.read();
-        buffer += decoder.decode(value, { stream: !streamEnded });
-        const lines = buffer.split(/\r?\n/);
-        buffer = lines.pop() ?? '';
-        lines.forEach(consumeLine);
-        if (streamEnded) {
-          if (buffer.trim()) consumeLine(buffer);
-          break;
-        }
-      }
-      if (!answer) throw new Error('Yanıt boş geldi. Yeniden deneyebilirsin.');
       setRetryText('');
     } catch (cause) {
       if (cause instanceof Error && cause.name === 'AbortError') return;
@@ -434,10 +526,32 @@ function HealthAssistant() {
         <span className="sr-only" aria-live="polite" data-testid="status-assistant-live">{liveText}</span>
       </div>
       {error && <div className="assistant-error" role="alert" data-testid="status-assistant-error"><span>{error}</span><button type="button" onClick={() => void submitMessage(retryText)} disabled={streaming || !retryText} data-testid="button-assistant-retry">Yeniden dene <RotateCcw size={14} /></button></div>}
+      {attachment && (
+        <div className="assistant-attachment-preview" data-testid="preview-attachment">
+          {attachment.type === 'image' ? <img src={attachment.dataUrl} alt={attachment.name} /> : <Paperclip size={16} />}
+          <span>{attachment.name}</span>
+          <button type="button" onClick={() => setAttachment(null)} aria-label="Eki kaldır" data-testid="button-remove-attachment"><X size={14} /></button>
+        </div>
+      )}
       <form className="assistant-form" onSubmit={(event) => { event.preventDefault(); void submitMessage(draft); }} data-testid="form-assistant-chat">
         <label className="sr-only" htmlFor="assistant-message">Sorunu yaz</label>
         <textarea id="assistant-message" value={draft} onChange={event => setDraft(event.target.value.slice(0, 4000))} onKeyDown={handleKeyDown} maxLength={4000} rows={2} placeholder="Aklındaki soruyu yaz…" disabled={streaming} data-testid="input-assistant-message" />
-        <div className="assistant-form-bottom"><span data-testid="text-assistant-character-count">{draft.length} / 4000 · Enter ile gönder</span><button type="submit" aria-label="Mesajı gönder" disabled={streaming || !draft.trim()} data-testid="button-assistant-send">{streaming ? <span className="assistant-pulse" aria-label="Yanıt bekleniyor" /> : <Send size={17} aria-hidden="true" />}</button></div>
+        <input ref={fileInputRef} type="file" accept="image/*,.pdf,.txt" style={{ display: 'none' }} onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          if (file.size > 3_000_000) { setError('Dosya en fazla 3 MB olabilir.'); return; }
+          const reader = new FileReader();
+          reader.onload = () => setAttachment({ dataUrl: String(reader.result), type: file.type.startsWith('image/') ? 'image' : 'file', name: file.name });
+          reader.readAsDataURL(file);
+          e.target.value = '';
+        }} data-testid="input-chat-file" />
+        <div className="assistant-form-bottom">
+          <span data-testid="text-assistant-character-count">{draft.length} / 4000 · Enter ile gönder</span>
+          <div style={{ display: 'flex', gap: 6 }}>
+            <button type="button" className="assistant-icon-button" onClick={() => fileInputRef.current?.click()} aria-label="Dosya ekle" disabled={streaming} data-testid="button-attach"><Paperclip size={16} /></button>
+            <button type="submit" aria-label="Mesajı gönder" disabled={streaming || (!draft.trim() && !attachment)} data-testid="button-assistant-send">{streaming ? <span className="assistant-pulse" aria-label="Yanıt bekleniyor" /> : <Send size={17} aria-hidden="true" />}</button>
+          </div>
+        </div>
       </form>
     </section>}
     <button className={`assistant-launcher${open ? ' is-open' : ''}`} type="button" onClick={() => setOpen(value => !value)} aria-expanded={open} aria-controls="assistant-title" aria-label={open ? 'İyi yaşam asistanını kapat' : 'İyi yaşam asistanına sor'} data-testid="button-assistant-launcher">
@@ -448,10 +562,12 @@ function HealthAssistant() {
 
 function App() {
   return <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}><Router /><HealthAssistant /></WouterRouter>
-      <Toaster />
-    </TooltipProvider>
+    <AuthProvider>
+      <TooltipProvider>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}><Router /><HealthAssistant /></WouterRouter>
+        <Toaster />
+      </TooltipProvider>
+    </AuthProvider>
   </QueryClientProvider>;
 }
 

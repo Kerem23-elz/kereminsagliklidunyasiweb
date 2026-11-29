@@ -1,12 +1,20 @@
 import { Router, type IRouter } from "express";
 import healthRouter from "./health";
 import instagramFeedRouter from "./instagram-feed";
-import healthAssistantRouter from "./health-assistant";
+import chatLogRouter from "./chat-log";
+import authRouter from "./auth";
+import userRouter from "./user";
+import contactRouter from "./contact";
+import adminRouter from "./admin";
 
 const router: IRouter = Router();
 
 router.use(healthRouter);
 router.use(instagramFeedRouter);
-router.use(healthAssistantRouter);
+router.use(chatLogRouter);
+router.use(authRouter);
+router.use(userRouter);
+router.use(contactRouter);
+router.use(adminRouter);
 
 export default router;

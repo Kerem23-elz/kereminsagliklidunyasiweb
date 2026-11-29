@@ -335,7 +335,7 @@ function NotFoundPage() {
 
 function Router() {
   const [location] = useLocation();
-  const current = location.startsWith('/paylasim/') ? { title: 'Instagram paylaşımı | Kerem'in Sağlıklı Dünyası', description: 'Kerem'in Sağlıklı Dünyası Instagram paylaşımının tam metni ve kaynak medyası.' } : pageMeta[location] ?? { title: 'Sayfa bulunamadı | Kerem'in Sağlıklı Dünyası', description: 'Aradığın sayfa bulunamadı.' };
+  const current = location.startsWith('/paylasim/') ? { title: "Instagram paylaşımı | Kerem'in Sağlıklı Dünyası", description: "Kerem'in Sağlıklı Dünyası Instagram paylaşımının tam metni ve kaynak medyası." } : pageMeta[location] ?? { title: "Sayfa bulunamadı | Kerem'in Sağlıklı Dünyası", description: 'Aradığın sayfa bulunamadı.' };
   useEffect(() => {
     document.title = current.title;
     const description = document.querySelector('meta[name="description"]');

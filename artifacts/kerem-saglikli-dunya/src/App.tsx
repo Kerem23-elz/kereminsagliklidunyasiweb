@@ -19,9 +19,9 @@ const queryClient = new QueryClient();
 const instagram = 'https://www.instagram.com/kereminsagliklidunyasi';
 const pageMeta: Record<string, { title: string; description: string }> = {
   '/': { title: "Kerem'in Sağlıklı Dünyası | Küçük adımlarla iyi yaşam", description: 'Günlük hayata uyarlanabilir sağlık ve iyi yaşam fikirleri. Küçük adımlarla, kendine iyi gelen bir rutin kur.' },
-  '/hakkimda': { title: 'Hakkımda | Kerem'in Sağlıklı Dünyası', description: 'Kerem'in Sağlıklı Dünyası projesinin yaklaşımını ve ne için var olduğunu keşfet.' },
-  '/rehber': { title: 'İyi Yaşam Rehberi | Kerem'in Sağlıklı Dünyası', description: 'Dengeli beslenme, hareket, uyku ve günlük alışkanlıklar üzerine genel bilgilendirici rehber.' },
-  '/iletisim': { title: 'İletişim | Kerem'in Sağlıklı Dünyası', description: 'Kerem'in Sağlıklı Dünyası ile iletişime geç. Mesajın doğrudan sahiplerine iletilir.' },
+  '/hakkimda': { title: "Hakkımda | Kerem'in Sağlıklı Dünyası", description: "Kerem'in Sağlıklı Dünyası projesinin yaklaşımını ve ne için var olduğunu keşfet." },
+  '/rehber': { title: "İyi Yaşam Rehberi | Kerem'in Sağlıklı Dünyası", description: 'Dengeli beslenme, hareket, uyku ve günlük alışkanlıklar üzerine genel bilgilendirici rehber.' },
+  '/iletisim': { title: "İletişim | Kerem'in Sağlıklı Dünyası", description: "Kerem'in Sağlıklı Dünyası ile iletişime geç. Mesajın doğrudan sahiplerine iletilir." },
   '/giris': { title: 'Giriş yap | Sağlıklı Yaşam ID', description: 'Sağlıklı Yaşam ID ile giriş yap veya yeni hesap oluştur.' },
   '/hesap': { title: 'Hesabım | Sağlıklı Yaşam ID', description: 'Hesap bilgilerini ve asistan tercihlerini yönet.' },
   '/admin': { title: 'Admin paneli', description: 'Yönetim paneli.' },

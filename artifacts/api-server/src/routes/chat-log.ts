@@ -1,5 +1,5 @@
 import { Router, type IRouter } from "express";
-import { z } from "zod/v4";
+import { z } from "zod";
 import { db, chatMessagesTable } from "@workspace/db";
 import { desc, eq, and } from "drizzle-orm";
 import { getUserFromRequest } from "../lib/auth";

@@ -1,5 +1,5 @@
 import { Router, type IRouter, type Request, type Response, type NextFunction } from "express";
-import { z } from "zod/v4";
+import { z } from "zod";
 import { db, usersTable, chatMessagesTable, contactSubmissionsTable } from "@workspace/db";
 import { desc, sql } from "drizzle-orm";
 import {

@@ -1,5 +1,5 @@
 import { Router, type IRouter } from "express";
-import { z } from "zod/v4";
+import { z } from "zod";
 import { db, usersTable, type User } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { requireUser } from "../lib/auth";

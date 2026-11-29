@@ -18,19 +18,19 @@ import { AdminPage } from '@/pages/admin-page';
 const queryClient = new QueryClient();
 const instagram = 'https://www.instagram.com/kereminsagliklidunyasi';
 const pageMeta: Record<string, { title: string; description: string }> = {
-  '/": { title: "Kerem'in Sağlıklı Dünyası | Küçük adımlarla iyi yaşam", description: "Günlük hayata uyarlanabilir sağlık ve iyi yaşam fikirleri. Küçük adımlarla, kendine iyi gelen bir rutin kur.' },
-  '/hakkimda": { title: "Hakkımda | Kerem'in Sağlıklı Dünyası", description: "Kerem"in Sağlıklı Dünyası projesinin yaklaşımını ve ne için var olduğunu keşfet." },
-  '/rehber": { title: "İyi Yaşam Rehberi | Kerem'in Sağlıklı Dünyası", description: "Dengeli beslenme, hareket, uyku ve günlük alışkanlıklar üzerine genel bilgilendirici rehber.' },
-  '/iletisim": { title: "İletişim | Kerem'in Sağlıklı Dünyası", description: "Kerem"in Sağlıklı Dünyası ile iletişime geç. Mesajın doğrudan sahiplerine iletilir." },
-  '/giris': { title: 'Giriş yap | Sağlıklı Yaşam ID', description: 'Sağlıklı Yaşam ID ile giriş yap veya yeni hesap oluştur.' },
-  '/hesap': { title: 'Hesabım | Sağlıklı Yaşam ID', description: 'Hesap bilgilerini ve asistan tercihlerini yönet.' },
-  '/admin': { title: 'Admin paneli', description: 'Yönetim paneli.' },
+  '/': { title: "Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ± | KÃ¼Ã§Ã¼k adÄ±mlarla iyi yaÅŸam", description: 'GÃ¼nlÃ¼k hayata uyarlanabilir saÄŸlÄ±k ve iyi yaÅŸam fikirleri. KÃ¼Ã§Ã¼k adÄ±mlarla, kendine iyi gelen bir rutin kur.' },
+  '/hakkimda': { title: "HakkÄ±mda | Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ±", description: "Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ± projesinin yaklaÅŸÄ±mÄ±nÄ± ve ne iÃ§in var olduÄŸunu keÅŸfet." },
+  '/rehber': { title: "Ä°yi YaÅŸam Rehberi | Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ±", description: 'Dengeli beslenme, hareket, uyku ve gÃ¼nlÃ¼k alÄ±ÅŸkanlÄ±klar Ã¼zerine genel bilgilendirici rehber.' },
+  '/iletisim': { title: "Ä°letiÅŸim | Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ±", description: "Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ± ile iletiÅŸime geÃ§. MesajÄ±n doÄŸrudan sahiplerine iletilir." },
+  '/giris': { title: 'GiriÅŸ yap | SaÄŸlÄ±klÄ± YaÅŸam ID', description: 'SaÄŸlÄ±klÄ± YaÅŸam ID ile giriÅŸ yap veya yeni hesap oluÅŸtur.' },
+  '/hesap': { title: 'HesabÄ±m | SaÄŸlÄ±klÄ± YaÅŸam ID', description: 'Hesap bilgilerini ve asistan tercihlerini yÃ¶net.' },
+  '/admin': { title: 'Admin paneli', description: 'YÃ¶netim paneli.' },
 };
 
 function Brand() {
-  return <Link href="/" className="brand" data-testid="link-brand-home" aria-label="Kerem'in Sağlıklı Dünyası ana sayfa">
-    <img className="brand-logo" src="/kerem-logo.png" alt="Kerem'in Sağlıklı Dünyası logosu" data-testid="img-brand-logo" />
-    <span className="brand-copy"><strong>Kerem'in Sağlıklı Dünyası</strong><small>İyi yaşam, küçük adımlar</small></span>
+  return <Link href="/" className="brand" data-testid="link-brand-home" aria-label="Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ± ana sayfa">
+    <img className="brand-logo" src="/kerem-logo.png" alt="Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ± logosu" data-testid="img-brand-logo" />
+    <span className="brand-copy"><strong>Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ±</strong><small>Ä°yi yaÅŸam, kÃ¼Ã§Ã¼k adÄ±mlar</small></span>
   </Link>;
 }
 
@@ -40,14 +40,14 @@ function Header() {
   const { user } = useAuth();
   const links = [
     { href: '/', label: 'Ana sayfa', id: 'home' },
-    { href: '/hakkimda', label: 'Hakkımda', id: 'about' },
-    { href: '/rehber', label: 'İyi yaşam rehberi', id: 'guide' },
-    { href: '/iletisim', label: 'İletişim', id: 'contact' },
+    { href: '/hakkimda', label: 'HakkÄ±mda', id: 'about' },
+    { href: '/rehber', label: 'Ä°yi yaÅŸam rehberi', id: 'guide' },
+    { href: '/iletisim', label: 'Ä°letiÅŸim', id: 'contact' },
   ];
   return <header className="site-header">
     <div className="container-wide nav-wrap">
       <Brand />
-      <button className="mobile-toggle" type="button" aria-label={open ? 'Menüyü kapat' : 'Menüyü aç'} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)} data-testid="button-mobile-menu">
+      <button className="mobile-toggle" type="button" aria-label={open ? 'MenÃ¼yÃ¼ kapat' : 'MenÃ¼yÃ¼ aÃ§'} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)} data-testid="button-mobile-menu">
         {open ? <X size={19} /> : <Menu size={19} />}
       </button>
       <nav id="primary-navigation" className={`nav-links${open ? ' is-open' : ''}`} aria-label="Ana gezinme" data-testid="nav-primary">
@@ -61,7 +61,7 @@ function Header() {
           </Link>
         ) : (
           <Link href="/giris" className="nav-user" onClick={() => setOpen(false)} data-testid="link-nav-login">
-            <UserIcon size={16} aria-hidden="true" /> Giriş
+            <UserIcon size={16} aria-hidden="true" /> GiriÅŸ
           </Link>
         )}
       </nav>
@@ -73,30 +73,30 @@ function Footer() {
   return <footer className="site-footer">
     <div className="container-wide">
       <div className="footer-top">
-        <div className="footer-brand" data-testid="text-footer-brand">Kerem'in Sağlıklı Dünyası
-          <p>İyi yaşamı büyük hedeflere değil, günlük hayattaki küçük ve sürdürülebilir adımlara yaklaştırmak için.</p>
+        <div className="footer-brand" data-testid="text-footer-brand">Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ±
+          <p>Ä°yi yaÅŸamÄ± bÃ¼yÃ¼k hedeflere deÄŸil, gÃ¼nlÃ¼k hayattaki kÃ¼Ã§Ã¼k ve sÃ¼rdÃ¼rÃ¼lebilir adÄ±mlara yaklaÅŸtÄ±rmak iÃ§in.</p>
         </div>
         <nav className="footer-links" aria-label="Alt gezinme">
-          <Link href="/" data-testid="link-footer-home">Ana sayfa</Link><Link href="/hakkimda" data-testid="link-footer-about">Hakkımda</Link><Link href="/rehber" data-testid="link-footer-guide">Rehber</Link><Link href="/iletisim" data-testid="link-footer-contact">İletişim</Link>
+          <Link href="/" data-testid="link-footer-home">Ana sayfa</Link><Link href="/hakkimda" data-testid="link-footer-about">HakkÄ±mda</Link><Link href="/rehber" data-testid="link-footer-guide">Rehber</Link><Link href="/iletisim" data-testid="link-footer-contact">Ä°letiÅŸim</Link>
           <a href={instagram} target="_blank" rel="noopener noreferrer" data-testid="link-footer-instagram">Instagram <ArrowUpRight size={12} aria-hidden="true" /></a>
         </nav>
       </div>
       <div className="footer-social" aria-label="Sosyal medya ve e-posta" data-testid="group-footer-social">
-        <a href="mailto:kereminsagliklidunyasi@gmail.com,keremdemir.krmdmr@gmail.com" aria-label="İki e-posta adresine e-posta gönder" data-testid="link-footer-email"><Mail size={18} aria-hidden="true" /></a>
-        <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram'da Kerem'in Sağlıklı Dünyası" data-testid="link-footer-instagram-icon"><SiInstagram size={18} aria-hidden="true" /></a>
-        <a href="https://www.facebook.com/kereminsagliklidunyasi" target="_blank" rel="noopener noreferrer" aria-label="Facebook'ta Kerem'in Sağlıklı Dünyası" data-testid="link-footer-facebook"><SiFacebook size={18} aria-hidden="true" /></a>
+        <a href="mailto:kereminsagliklidunyasi@gmail.com,keremdemir.krmdmr@gmail.com" aria-label="Ä°ki e-posta adresine e-posta gÃ¶nder" data-testid="link-footer-email"><Mail size={18} aria-hidden="true" /></a>
+        <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram'da Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ±" data-testid="link-footer-instagram-icon"><SiInstagram size={18} aria-hidden="true" /></a>
+        <a href="https://www.facebook.com/kereminsagliklidunyasi" target="_blank" rel="noopener noreferrer" aria-label="Facebook'ta Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ±" data-testid="link-footer-facebook"><SiFacebook size={18} aria-hidden="true" /></a>
       </div>
-      <div className="footer-bottom"><span>© {new Date().getFullYear()} Kerem'in Sağlıklı Dünyası</span><span>Bilgilendirme amaçlıdır; kişisel sağlık danışmanlığı değildir.</span></div>
+      <div className="footer-bottom"><span>Â© {new Date().getFullYear()} Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ±</span><span>Bilgilendirme amaÃ§lÄ±dÄ±r; kiÅŸisel saÄŸlÄ±k danÄ±ÅŸmanlÄ±ÄŸÄ± deÄŸildir.</span></div>
     </div>
   </footer>;
 }
 
 function Layout({ children }: { children: ReactNode }) {
-  return <div className="site-shell"><div className="top-note" data-testid="text-brand-note">Daha iyi hissetmek, bazen tek küçük adımla başlar</div><Header /><main className="page-main">{children}</main><Footer /></div>;
+  return <div className="site-shell"><div className="top-note" data-testid="text-brand-note">Daha iyi hissetmek, bazen tek kÃ¼Ã§Ã¼k adÄ±mla baÅŸlar</div><Header /><main className="page-main">{children}</main><Footer /></div>;
 }
 
 function FeedLoading() {
-  return <div className="feed-loading" role="status" aria-label="Paylaşımlar yükleniyor" data-testid="status-feed-loading">
+  return <div className="feed-loading" role="status" aria-label="PaylaÅŸÄ±mlar yÃ¼kleniyor" data-testid="status-feed-loading">
     {[1, 2, 3].map(item => <div className="feed-skeleton" key={item}><span /><span /><span /></div>)}
   </div>;
 }
@@ -105,17 +105,17 @@ function PostCards() {
   const feed = useGetInstagramFeed({ query: { queryKey: getGetInstagramFeedQueryKey() } });
   if (feed.isLoading) return <FeedLoading />;
   if (feed.isError) return <div className="feed-message error" role="alert" data-testid="status-feed-error">
-    <strong>Paylaşımlar şu an yüklenemedi.</strong><p>Biraz sonra yeniden deneyebilirsin.</p>
+    <strong>PaylaÅŸÄ±mlar ÅŸu an yÃ¼klenemedi.</strong><p>Biraz sonra yeniden deneyebilirsin.</p>
     <button className="button-quiet" type="button" onClick={() => feed.refetch()} data-testid="button-feed-retry">Yeniden dene <ArrowRight size={15} /></button>
   </div>;
   const response = feed.data;
-  if (!response?.items?.length) return <div className="feed-message" data-testid="status-feed-empty"><strong>Henüz paylaşım görünmüyor.</strong><p>Yeni içerikler geldiğinde bu alanda yer alacak.</p></div>;
+  if (!response?.items?.length) return <div className="feed-message" data-testid="status-feed-empty"><strong>HenÃ¼z paylaÅŸÄ±m gÃ¶rÃ¼nmÃ¼yor.</strong><p>Yeni iÃ§erikler geldiÄŸinde bu alanda yer alacak.</p></div>;
   return <>
     <div className="post-list" data-testid="list-instagram-posts">
       {response.items.map((post, index) => <article key={post.id} className={`post-card${index === 0 ? ' featured' : ''}`} data-testid={`card-instagram-post-${post.id}`}>
-        {post.mediaUrls[0] && <img className="post-cover" src={post.mediaUrls[0]} alt={`${post.title || 'Instagram paylaşımı'} kapak görseli`} width="640" height="420" loading="lazy" data-testid={`img-post-cover-${post.id}`} />}
-        <div className="post-copy"><span className="post-index">Instagram · {String(index + 1).padStart(2, '0')}</span><h3>{post.title || 'Instagram paylaşımı'}</h3><p className="post-caption-preview">{post.caption}</p></div>
-        <div className="post-card-actions"><Link href={`/paylasim/${encodeURIComponent(post.id)}`} className="post-detail-link" data-testid={`link-post-detail-${post.id}`}>Paylaşımın tamamı <ArrowRight size={15} /></Link></div>
+        {post.mediaUrls[0] && <img className="post-cover" src={post.mediaUrls[0]} alt={`${post.title || 'Instagram paylaÅŸÄ±mÄ±'} kapak gÃ¶rseli`} width="640" height="420" loading="lazy" data-testid={`img-post-cover-${post.id}`} />}
+        <div className="post-copy"><span className="post-index">Instagram Â· {String(index + 1).padStart(2, '0')}</span><h3>{post.title || 'Instagram paylaÅŸÄ±mÄ±'}</h3><p className="post-caption-preview">{post.caption}</p></div>
+        <div className="post-card-actions"><Link href={`/paylasim/${encodeURIComponent(post.id)}`} className="post-detail-link" data-testid={`link-post-detail-${post.id}`}>PaylaÅŸÄ±mÄ±n tamamÄ± <ArrowRight size={15} /></Link></div>
       </article>)}
     </div>
   </>;
@@ -125,25 +125,25 @@ function PostDetail() {
   const { id = '' } = useParams<{ id: string }>();
   const feed = useGetInstagramFeed({ query: { queryKey: getGetInstagramFeedQueryKey() } });
   if (feed.isLoading) return <Layout><section className="container-wide post-detail-wrap"><FeedLoading /></section></Layout>;
-  if (feed.isError) return <Layout><section className="container-wide post-detail-wrap"><div className="feed-message error" role="alert" data-testid="status-post-error"><strong>Paylaşım yüklenemedi.</strong><p>İçeriğe şu an ulaşılamıyor.</p><button className="button-quiet" type="button" onClick={() => feed.refetch()} data-testid="button-post-retry">Yeniden dene <ArrowRight size={15} /></button></div></section></Layout>;
+  if (feed.isError) return <Layout><section className="container-wide post-detail-wrap"><div className="feed-message error" role="alert" data-testid="status-post-error"><strong>PaylaÅŸÄ±m yÃ¼klenemedi.</strong><p>Ä°Ã§eriÄŸe ÅŸu an ulaÅŸÄ±lamÄ±yor.</p><button className="button-quiet" type="button" onClick={() => feed.refetch()} data-testid="button-post-retry">Yeniden dene <ArrowRight size={15} /></button></div></section></Layout>;
   const response = feed.data;
   let routeId = id;
   try { routeId = decodeURIComponent(id); } catch { /* Keep the raw route value for a safe no-match state. */ }
   const post = response?.items?.find(item => item.id === routeId);
-  if (!post) return <Layout><section className="container-wide post-detail-wrap"><div className="feed-message" data-testid="status-post-not-found"><strong>Bu paylaşım bulunamadı.</strong><p>Bağlantı eski olabilir ya da paylaşım artık kaynakta yer almıyor.</p><Link href="/" className="button-primary" data-testid="link-post-not-found-home">Ana sayfaya dön <ArrowRight size={15} /></Link></div></section></Layout>;
+  if (!post) return <Layout><section className="container-wide post-detail-wrap"><div className="feed-message" data-testid="status-post-not-found"><strong>Bu paylaÅŸÄ±m bulunamadÄ±.</strong><p>BaÄŸlantÄ± eski olabilir ya da paylaÅŸÄ±m artÄ±k kaynakta yer almÄ±yor.</p><Link href="/" className="button-primary" data-testid="link-post-not-found-home">Ana sayfaya dÃ¶n <ArrowRight size={15} /></Link></div></section></Layout>;
   return <Layout>
     <article className="post-detail-wrap container-wide" data-testid={`article-post-detail-${post.id}`}>
-      <Link href="/" className="back-link" data-testid="link-post-back"><ArrowRight size={15} /> Tüm paylaşımlar</Link>
-      <header className="post-detail-heading"><div className="eyebrow">Instagram paylaşımı</div><h1 className="page-heading">{post.title || 'Paylaşım'}</h1><a className="button-primary" href={post.permalink} target="_blank" rel="noopener noreferrer" data-testid={`button-open-instagram-${post.id}`}>Instagram'da bu paylaşımı aç <ArrowUpRight size={15} /></a></header>
+      <Link href="/" className="back-link" data-testid="link-post-back"><ArrowRight size={15} /> TÃ¼m paylaÅŸÄ±mlar</Link>
+      <header className="post-detail-heading"><div className="eyebrow">Instagram paylaÅŸÄ±mÄ±</div><h1 className="page-heading">{post.title || 'PaylaÅŸÄ±m'}</h1><a className="button-primary" href={post.permalink} target="_blank" rel="noopener noreferrer" data-testid={`button-open-instagram-${post.id}`}>Instagram'da bu paylaÅŸÄ±mÄ± aÃ§ <ArrowUpRight size={15} /></a></header>
       <div className="post-detail-grid">
         <div className="post-media-column" data-testid={`gallery-post-media-${post.id}`}>
           {post.mediaUrls?.length ? post.mediaUrls.map((url, index) => <figure className="post-media" key={`${url}-${index}`} data-testid={`media-post-${post.id}-${index + 1}`}>
-            <img src={url} alt={`${post.title || 'Instagram paylaşımı'} — medya ${index + 1}`} loading="lazy" />
+            <img src={url} alt={`${post.title || 'Instagram paylaÅŸÄ±mÄ±'} â€” medya ${index + 1}`} loading="lazy" />
             <figcaption>Medya {index + 1} / {post.mediaUrls.length}</figcaption>
-          </figure>) : <div className="media-unavailable" data-testid={`status-media-unavailable-${post.id}`}><span>Medya bağlantısı bulunmuyor</span><small>Kaynak bu paylaşım için görüntülenebilir medya URL'si sağlamadı.</small></div>}
+          </figure>) : <div className="media-unavailable" data-testid={`status-media-unavailable-${post.id}`}><span>Medya baÄŸlantÄ±sÄ± bulunmuyor</span><small>Kaynak bu paylaÅŸÄ±m iÃ§in gÃ¶rÃ¼ntÃ¼lenebilir medya URL'si saÄŸlamadÄ±.</small></div>}
         </div>
         <aside className="post-caption-panel">
-          <span className="post-index">PAYLAŞIM METNİ</span><h2>Kerem'den not</h2>
+          <span className="post-index">PAYLAÅIM METNÄ°</span><h2>Kerem'den not</h2>
           <div className="full-caption" data-testid={`text-post-caption-${post.id}`}>{post.caption}</div>
         </aside>
       </div>
@@ -156,33 +156,33 @@ function Home() {
     <section className="hero">
       <div className="container-wide hero-grid">
         <div className="fade-up">
-          <div className="eyebrow">Günlük iyi yaşam notları</div>
-          <h1>Kendine iyi bakmak, <em>küçük</em> şeylerle başlar.</h1>
-          <p className="hero-copy">Daha dengeli bir tabak, kısa bir yürüyüş, biraz daha iyi bir uyku… Sağlıklı yaşamı ulaşılmaz bir hedef değil, hayatın içindeki küçük seçimler olarak konuşalım.</p>
-          <div className="actions"><Link href="/rehber" className="button-primary" data-testid="link-hero-guide">Rehbere göz at <ArrowRight size={16} /></Link><Link href="/hakkimda" className="button-quiet" data-testid="link-hero-about">Bu proje hakkında</Link></div>
+          <div className="eyebrow">GÃ¼nlÃ¼k iyi yaÅŸam notlarÄ±</div>
+          <h1>Kendine iyi bakmak, <em>kÃ¼Ã§Ã¼k</em> ÅŸeylerle baÅŸlar.</h1>
+          <p className="hero-copy">Daha dengeli bir tabak, kÄ±sa bir yÃ¼rÃ¼yÃ¼ÅŸ, biraz daha iyi bir uykuâ€¦ SaÄŸlÄ±klÄ± yaÅŸamÄ± ulaÅŸÄ±lmaz bir hedef deÄŸil, hayatÄ±n iÃ§indeki kÃ¼Ã§Ã¼k seÃ§imler olarak konuÅŸalÄ±m.</p>
+          <div className="actions"><Link href="/rehber" className="button-primary" data-testid="link-hero-guide">Rehbere gÃ¶z at <ArrowRight size={16} /></Link><Link href="/hakkimda" className="button-quiet" data-testid="link-hero-about">Bu proje hakkÄ±nda</Link></div>
         </div>
-        <div className="hero-art fade-up delay-2" aria-label="Sofrada dengeli ve doğal bir öğünü çağrıştıran illüstrasyon" role="img" data-testid="illustration-hero-still-life">
-          <div className="sun-disc" /><div className="art-blob" /><div className="still-life" /><div className="orbit-label">Kendine göre, kendi hızında</div><div className="art-caption">İyi hissetmenin yolu tek değil.</div>
+        <div className="hero-art fade-up delay-2" aria-label="Sofrada dengeli ve doÄŸal bir Ã¶ÄŸÃ¼nÃ¼ Ã§aÄŸrÄ±ÅŸtÄ±ran illÃ¼strasyon" role="img" data-testid="illustration-hero-still-life">
+          <div className="sun-disc" /><div className="art-blob" /><div className="still-life" /><div className="orbit-label">Kendine gÃ¶re, kendi hÄ±zÄ±nda</div><div className="art-caption">Ä°yi hissetmenin yolu tek deÄŸil.</div>
         </div>
       </div>
     </section>
     <section className="posts-section">
       <div className="container-wide">
-        <div className="section-head"><div><div className="eyebrow">Instagram'dan</div><h2 style={{ marginTop: 13 }}>Paylaşımlar</h2></div></div>
+        <div className="section-head"><div><div className="eyebrow">Instagram'dan</div><h2 style={{ marginTop: 13 }}>PaylaÅŸÄ±mlar</h2></div></div>
         <PostCards />
-        <p className="actions" style={{ margin: '22px 0 0' }}><a className="button-quiet" href={instagram} target="_blank" rel="noopener noreferrer" data-testid="link-instagram-profile">Instagram profilini gör <ArrowUpRight size={15} /></a></p>
+        <p className="actions" style={{ margin: '22px 0 0' }}><a className="button-quiet" href={instagram} target="_blank" rel="noopener noreferrer" data-testid="link-instagram-profile">Instagram profilini gÃ¶r <ArrowUpRight size={15} /></a></p>
       </div>
     </section>
     <section className="promise-band">
       <div className="container-wide">
         <div className="promise-grid">
-          <div><div className="eyebrow">Biraz daha iyi, her gün</div><h2>Değişim, kendine yüklenmeden de olur.</h2></div>
-          <div className="promise-copy"><p>Burada kusursuz rutinler ya da herkese uyan tek bir formül yok. Merak etmeye, denemeye ve sana iyi geleni fark etmeye alan var.</p><Link className="button-quiet" href="/hakkimda" data-testid="link-promise-about">Yaklaşımımızı tanı <ArrowRight size={15} /></Link></div>
+          <div><div className="eyebrow">Biraz daha iyi, her gÃ¼n</div><h2>DeÄŸiÅŸim, kendine yÃ¼klenmeden de olur.</h2></div>
+          <div className="promise-copy"><p>Burada kusursuz rutinler ya da herkese uyan tek bir formÃ¼l yok. Merak etmeye, denemeye ve sana iyi geleni fark etmeye alan var.</p><Link className="button-quiet" href="/hakkimda" data-testid="link-promise-about">YaklaÅŸÄ±mÄ±mÄ±zÄ± tanÄ± <ArrowRight size={15} /></Link></div>
         </div>
         <div className="feature-row">
-          <article className="feature"><span>01 / BESLENME</span><h3>Denge, yasaklar değil</h3><p>Çeşitliliğe ve günlük hayata uyan seçimlere odaklanan notlar.</p></article>
-          <article className="feature"><span>02 / HAREKET</span><h3>Hareketin sana uysun</h3><p>Gün içine sığabilecek, başlangıç için nazik fikirler.</p></article>
-          <article className="feature"><span>03 / RİTİM</span><h3>Dinlenmeye de yer var</h3><p>Uyku ve günlük düzen üzerine gerçekçi hatırlatmalar.</p></article>
+          <article className="feature"><span>01 / BESLENME</span><h3>Denge, yasaklar deÄŸil</h3><p>Ã‡eÅŸitliliÄŸe ve gÃ¼nlÃ¼k hayata uyan seÃ§imlere odaklanan notlar.</p></article>
+          <article className="feature"><span>02 / HAREKET</span><h3>Hareketin sana uysun</h3><p>GÃ¼n iÃ§ine sÄ±ÄŸabilecek, baÅŸlangÄ±Ã§ iÃ§in nazik fikirler.</p></article>
+          <article className="feature"><span>03 / RÄ°TÄ°M</span><h3>Dinlenmeye de yer var</h3><p>Uyku ve gÃ¼nlÃ¼k dÃ¼zen Ã¼zerine gerÃ§ekÃ§i hatÄ±rlatmalar.</p></article>
         </div>
       </div>
     </section>
@@ -192,57 +192,57 @@ function Home() {
 function About() {
   return <Layout>
     <section className="page-intro container-wide">
-      <div className="eyebrow">Hakkımda</div><h1 className="page-heading">Merhaba, ben Kerem!</h1>
-      <p className="page-lede">Kerem'in Sağlıklı Dünyası, sağlık ve iyi yaşam konularını çocukların ve ailelerin anlayabileceği bir dille paylaşmak için kurduğum bir içerik projesi.</p>
+      <div className="eyebrow">HakkÄ±mda</div><h1 className="page-heading">Merhaba, ben Kerem!</h1>
+      <p className="page-lede">Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ±, saÄŸlÄ±k ve iyi yaÅŸam konularÄ±nÄ± Ã§ocuklarÄ±n ve ailelerin anlayabileceÄŸi bir dille paylaÅŸmak iÃ§in kurduÄŸum bir iÃ§erik projesi.</p>
     </section>
     <section className="about-layout container-wide">
       <aside className="about-profile" data-testid="card-about-profile">
         <img src="/kerem-profil.webp" alt="Kerem Demir" className="about-profile-photo" />
         <strong>Kerem Demir</strong>
-        <small>Sağlıklı Yaşam Meraklısı</small>
+        <small>SaÄŸlÄ±klÄ± YaÅŸam MeraklÄ±sÄ±</small>
         <Leaf size={22} color="#e6ad78" aria-hidden="true" style={{ marginTop: 8 }} />
       </aside>
       <div className="about-copy">
-        <h2>Benim hakkımda</h2>
-        <p>Ben Kerem — küçük bir çocuğum ve sağlıklı yaşam konularına gerçekten merak duyuyorum. Beslenme, hareket, uyku ve günlük alışkanlıkların hayatımızı nasıl daha iyi hale getirebileceğini araştırıyorum ve öğrendiklerimi burada paylaşıyorum.</p>
-        <p>Bu projeyi başlatmamın sebebi, sağlıklı yaşamın sadece yetişkinlere değil, her yaştan insana hitap etmesi gerektiğine inanmam. Küçük adımlarla büyük değişimler mümkün!</p>
+        <h2>Benim hakkÄ±mda</h2>
+        <p>Ben Kerem â€” kÃ¼Ã§Ã¼k bir Ã§ocuÄŸum ve saÄŸlÄ±klÄ± yaÅŸam konularÄ±na gerÃ§ekten merak duyuyorum. Beslenme, hareket, uyku ve gÃ¼nlÃ¼k alÄ±ÅŸkanlÄ±klarÄ±n hayatÄ±mÄ±zÄ± nasÄ±l daha iyi hale getirebileceÄŸini araÅŸtÄ±rÄ±yorum ve Ã¶ÄŸrendiklerimi burada paylaÅŸÄ±yorum.</p>
+        <p>Bu projeyi baÅŸlatmamÄ±n sebebi, saÄŸlÄ±klÄ± yaÅŸamÄ±n sadece yetiÅŸkinlere deÄŸil, her yaÅŸtan insana hitap etmesi gerektiÄŸine inanmam. KÃ¼Ã§Ã¼k adÄ±mlarla bÃ¼yÃ¼k deÄŸiÅŸimler mÃ¼mkÃ¼n!</p>
 
         <div className="about-supervisors" data-testid="card-about-supervisors">
-          <span className="eyebrow" style={{ fontSize: 9, letterSpacing: '.12em', color: '#758074' }}>TIBBİ DENETİM</span>
-          <p style={{ margin: '8px 0 4px', fontSize: 13, color: '#526358' }}>Bu sitenin içerikleri, uzman hekim ebeveynlerim tarafından denetlenmektedir:</p>
+          <span className="eyebrow" style={{ fontSize: 9, letterSpacing: '.12em', color: '#758074' }}>TIBBÄ° DENETÄ°M</span>
+          <p style={{ margin: '8px 0 4px', fontSize: 13, color: '#526358' }}>Bu sitenin iÃ§erikleri, uzman hekim ebeveynlerim tarafÄ±ndan denetlenmektedir:</p>
           <ul style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 4 }}>
             <li><strong>Uzm. Dr. Mustafa Volkan Demir</strong></li>
-            <li><strong>Uzm. Dr. Tuba Öztürk Demir</strong></li>
+            <li><strong>Uzm. Dr. Tuba Ã–ztÃ¼rk Demir</strong></li>
           </ul>
         </div>
 
-        <div className="about-note" data-testid="text-about-boundary">Bu proje, kişisel sağlık danışmanlığı iddiası taşımaz. İçerikler genel bilgilendirme içindir; kişisel sağlık konularında bir sağlık profesyoneline danışmak önemlidir.</div>
-        <p style={{ marginTop: 24 }}>Paylaşımları takip etmek ya da bir fikir iletmek istersen Instagram'da <a href={instagram} target="_blank" rel="noopener noreferrer" data-testid="link-about-instagram">@kereminsagliklidunyasi</a> hesabını bulabilirsin.</p>
+        <div className="about-note" data-testid="text-about-boundary">Bu proje, kiÅŸisel saÄŸlÄ±k danÄ±ÅŸmanlÄ±ÄŸÄ± iddiasÄ± taÅŸÄ±maz. Ä°Ã§erikler genel bilgilendirme iÃ§indir; kiÅŸisel saÄŸlÄ±k konularÄ±nda bir saÄŸlÄ±k profesyoneline danÄ±ÅŸmak Ã¶nemlidir.</div>
+        <p style={{ marginTop: 24 }}>PaylaÅŸÄ±mlarÄ± takip etmek ya da bir fikir iletmek istersen Instagram'da <a href={instagram} target="_blank" rel="noopener noreferrer" data-testid="link-about-instagram">@kereminsagliklidunyasi</a> hesabÄ±nÄ± bulabilirsin.</p>
       </div>
     </section>
   </Layout>;
 }
 
 const guideSections = [
-  { id: 'beslenme', number: '01', title: 'Dengeli beslenme', intro: 'Tek bir öğün ya da besin bütün resmi anlatmaz. Çeşitlilik ve sürdürülebilir seçimler iyi bir başlangıç olabilir.', points: ['Öğünlerinde farklı besin gruplarına yer vermeyi deneyebilirsin.', 'Mevsiminde sebze ve meyveler, tahıllar ve farklı protein kaynakları çeşitlilik sağlayabilir.', 'Su ihtiyacı kişiye ve koşullara göre değişir; gün içinde susuzluk hissini takip et.'] },
-  { id: 'hareket', number: '02', title: 'Günlük hareket', intro: 'Hareket için tek bir doğru biçim yok. Günlük rutinine uyan, keyif aldığın bir seçenekle başlamak mümkün.', points: ['Kısa yürüyüşler veya hafif esneme, gün içinde hareket için seçenek olabilir.', 'Uzun süre oturuyorsan arada ayağa kalkıp hareket etmeyi hatırlatıcı kullanabilirsin.', 'Yeni bir aktiviteyi kendi kapasiten ve koşulların doğrultusunda seç.'] },
-  { id: 'uyku', number: '03', title: 'Uyku ve dinlenme', intro: 'Dinlenme ihtiyacı kişiden kişiye değişir. Düzenli bir akşam ritmi oluşturmak bazı kişiler için yardımcı olabilir.', points: ['Mümkün olduğunda benzer saatlerde yatıp kalkmayı deneyebilirsin.', 'Yatmadan önce daha sakin bir rutin için kendine zaman ayır.', 'Uyku sorunların sürüyorsa bir sağlık profesyoneliyle konuş.'] },
-  { id: 'aliskanliklar', number: '04', title: 'Küçük günlük alışkanlıklar', intro: 'Bir alışkanlığı sürdürmek için onu hayatına kolayca ekleyebileceğin bir yere koy.', points: ['Tek bir küçük hedef seç ve sana uygun bir zaman belirle.', 'İlerlemeyi mükemmellikle değil, tekrar deneyebilmekle düşün.', 'İhtiyaçların ve koşulların değiştiğinde planını yeniden düzenle.'] },
+  { id: 'beslenme', number: '01', title: 'Dengeli beslenme', intro: 'Tek bir Ã¶ÄŸÃ¼n ya da besin bÃ¼tÃ¼n resmi anlatmaz. Ã‡eÅŸitlilik ve sÃ¼rdÃ¼rÃ¼lebilir seÃ§imler iyi bir baÅŸlangÄ±Ã§ olabilir.', points: ['Ã–ÄŸÃ¼nlerinde farklÄ± besin gruplarÄ±na yer vermeyi deneyebilirsin.', 'Mevsiminde sebze ve meyveler, tahÄ±llar ve farklÄ± protein kaynaklarÄ± Ã§eÅŸitlilik saÄŸlayabilir.', 'Su ihtiyacÄ± kiÅŸiye ve koÅŸullara gÃ¶re deÄŸiÅŸir; gÃ¼n iÃ§inde susuzluk hissini takip et.'] },
+  { id: 'hareket', number: '02', title: 'GÃ¼nlÃ¼k hareket', intro: 'Hareket iÃ§in tek bir doÄŸru biÃ§im yok. GÃ¼nlÃ¼k rutinine uyan, keyif aldÄ±ÄŸÄ±n bir seÃ§enekle baÅŸlamak mÃ¼mkÃ¼n.', points: ['KÄ±sa yÃ¼rÃ¼yÃ¼ÅŸler veya hafif esneme, gÃ¼n iÃ§inde hareket iÃ§in seÃ§enek olabilir.', 'Uzun sÃ¼re oturuyorsan arada ayaÄŸa kalkÄ±p hareket etmeyi hatÄ±rlatÄ±cÄ± kullanabilirsin.', 'Yeni bir aktiviteyi kendi kapasiten ve koÅŸullarÄ±n doÄŸrultusunda seÃ§.'] },
+  { id: 'uyku', number: '03', title: 'Uyku ve dinlenme', intro: 'Dinlenme ihtiyacÄ± kiÅŸiden kiÅŸiye deÄŸiÅŸir. DÃ¼zenli bir akÅŸam ritmi oluÅŸturmak bazÄ± kiÅŸiler iÃ§in yardÄ±mcÄ± olabilir.', points: ['MÃ¼mkÃ¼n olduÄŸunda benzer saatlerde yatÄ±p kalkmayÄ± deneyebilirsin.', 'Yatmadan Ã¶nce daha sakin bir rutin iÃ§in kendine zaman ayÄ±r.', 'Uyku sorunlarÄ±n sÃ¼rÃ¼yorsa bir saÄŸlÄ±k profesyoneliyle konuÅŸ.'] },
+  { id: 'aliskanliklar', number: '04', title: 'KÃ¼Ã§Ã¼k gÃ¼nlÃ¼k alÄ±ÅŸkanlÄ±klar', intro: 'Bir alÄ±ÅŸkanlÄ±ÄŸÄ± sÃ¼rdÃ¼rmek iÃ§in onu hayatÄ±na kolayca ekleyebileceÄŸin bir yere koy.', points: ['Tek bir kÃ¼Ã§Ã¼k hedef seÃ§ ve sana uygun bir zaman belirle.', 'Ä°lerlemeyi mÃ¼kemmellikle deÄŸil, tekrar deneyebilmekle dÃ¼ÅŸÃ¼n.', 'Ä°htiyaÃ§larÄ±n ve koÅŸullarÄ±n deÄŸiÅŸtiÄŸinde planÄ±nÄ± yeniden dÃ¼zenle.'] },
 ];
 
 function Guide() {
   return <Layout>
     <section className="page-intro guide-intro container-wide">
-      <div className="eyebrow">İyi yaşam rehberi</div><h1 className="page-heading">Daha iyi hissetmek için küçük fikirler.</h1>
-      <p className="page-lede">Beslenmeden uykuya, günlük hayatına uyarlayabileceğin genel bilgiler. Hepsini birden değil, sana anlamlı gelen bir adımı seç.</p>
-      <div className="guide-disclaimer" data-testid="notice-guide-disclaimer"><CircleAlert size={18} aria-hidden="true" /><span><strong>Önemli not:</strong> Bu rehber genel eğitim ve bilgilendirme amaçlıdır; tanı koymaz ve kişiye özel tedavi önerisi sunmaz. Sağlık soruların, belirtilerin veya özel ihtiyaçların için sağlık profesyoneline danış.</span></div>
+      <div className="eyebrow">Ä°yi yaÅŸam rehberi</div><h1 className="page-heading">Daha iyi hissetmek iÃ§in kÃ¼Ã§Ã¼k fikirler.</h1>
+      <p className="page-lede">Beslenmeden uykuya, gÃ¼nlÃ¼k hayatÄ±na uyarlayabileceÄŸin genel bilgiler. Hepsini birden deÄŸil, sana anlamlÄ± gelen bir adÄ±mÄ± seÃ§.</p>
+      <div className="guide-disclaimer" data-testid="notice-guide-disclaimer"><CircleAlert size={18} aria-hidden="true" /><span><strong>Ã–nemli not:</strong> Bu rehber genel eÄŸitim ve bilgilendirme amaÃ§lÄ±dÄ±r; tanÄ± koymaz ve kiÅŸiye Ã¶zel tedavi Ã¶nerisi sunmaz. SaÄŸlÄ±k sorularÄ±n, belirtilerin veya Ã¶zel ihtiyaÃ§larÄ±n iÃ§in saÄŸlÄ±k profesyoneline danÄ±ÅŸ.</span></div>
     </section>
-    <section className="container-wide guide-grid" aria-label="İyi yaşam konuları">
+    <section className="container-wide guide-grid" aria-label="Ä°yi yaÅŸam konularÄ±">
       {guideSections.map(section => <article className="guide-card" id={section.id} key={section.id} data-testid={`card-guide-${section.id}`}>
-        <span className="guide-num">{section.number} / YAŞAM NOTU</span><h2>{section.title}</h2><p>{section.intro}</p><ul>{section.points.map(point => <li key={point}>{point}</li>)}</ul>
+        <span className="guide-num">{section.number} / YAÅAM NOTU</span><h2>{section.title}</h2><p>{section.intro}</p><ul>{section.points.map(point => <li key={point}>{point}</li>)}</ul>
       </article>)}
     </section>
-    <aside className="container-wide daily-prompt" data-testid="text-guide-prompt"><div><strong>Bugün için tek bir soru:</strong><br /><span>Kendine iyi gelecek en küçük adım ne olabilir?</span></div><Link className="button-quiet" href="/iletisim" data-testid="link-guide-contact">Bize yaz <ArrowRight size={15} /></Link></aside>
+    <aside className="container-wide daily-prompt" data-testid="text-guide-prompt"><div><strong>BugÃ¼n iÃ§in tek bir soru:</strong><br /><span>Kendine iyi gelecek en kÃ¼Ã§Ã¼k adÄ±m ne olabilir?</span></div><Link className="button-quiet" href="/iletisim" data-testid="link-guide-contact">Bize yaz <ArrowRight size={15} /></Link></aside>
   </Layout>;
 }
 
@@ -262,7 +262,7 @@ function Contact() {
       website: String(data.get('website') || ''), // honeypot
     };
     if (!payload.name || !payload.email || !payload.subject || !payload.message) {
-      setStatus({ type: 'error', message: 'Lütfen tüm alanları doldur.' });
+      setStatus({ type: 'error', message: 'LÃ¼tfen tÃ¼m alanlarÄ± doldur.' });
       return;
     }
     setBusy(true);
@@ -275,49 +275,49 @@ function Contact() {
       });
       const result = await response.json().catch(() => ({})) as { ok?: boolean; emailed?: boolean; note?: string; error?: string };
       if (!response.ok) {
-        setStatus({ type: 'error', message: result.error || 'Mesaj gönderilemedi.' });
+        setStatus({ type: 'error', message: result.error || 'Mesaj gÃ¶nderilemedi.' });
         return;
       }
-      setStatus({ type: 'success', message: result.note || 'Mesajın iletildi. Teşekkürler!' });
+      setStatus({ type: 'success', message: result.note || 'MesajÄ±n iletildi. TeÅŸekkÃ¼rler!' });
       form.reset();
     } catch {
-      setStatus({ type: 'error', message: 'Bağlantı sorunu. Lütfen biraz sonra tekrar dene.' });
+      setStatus({ type: 'error', message: 'BaÄŸlantÄ± sorunu. LÃ¼tfen biraz sonra tekrar dene.' });
     } finally {
       setBusy(false);
     }
   }
   return <Layout>
     <section className="page-intro container-wide">
-      <div className="eyebrow">İletişim</div><h1 className="page-heading">Bir merhaba bırak.</h1>
-      <p className="page-lede">Sorun, önerin veya paylaşmak istediğin bir konu varsa yazabilirsin. Form, e-posta uygulamanda hazır bir taslak açar.</p>
+      <div className="eyebrow">Ä°letiÅŸim</div><h1 className="page-heading">Bir merhaba bÄ±rak.</h1>
+      <p className="page-lede">Sorun, Ã¶nerin veya paylaÅŸmak istediÄŸin bir konu varsa yazabilirsin. Form, e-posta uygulamanda hazÄ±r bir taslak aÃ§ar.</p>
     </section>
     <section className="container-wide contact-layout">
       <aside className="contact-info" data-testid="card-contact-details">
-        <h2>Doğrudan e-posta</h2><p>Bir e-posta adresini seçerek de kendi uygulamanda yeni bir mesaj oluşturabilirsin.</p>
+        <h2>DoÄŸrudan e-posta</h2><p>Bir e-posta adresini seÃ§erek de kendi uygulamanda yeni bir mesaj oluÅŸturabilirsin.</p>
         <div className="email-links">
           <a href="mailto:kereminsagliklidunyasi@gmail.com" data-testid="link-email-community">kereminsagliklidunyasi@gmail.com</a>
           <a href="mailto:keremdemir.krmdmr@gmail.com" data-testid="link-email-kerem">keremdemir.krmdmr@gmail.com</a>
           <a href={instagram} target="_blank" rel="noopener noreferrer" data-testid="link-contact-instagram">Instagram'da @kereminsagliklidunyasi <ArrowUpRight size={13} /></a>
-          <a href="https://www.facebook.com/kereminsagliklidunyasi" target="_blank" rel="noopener noreferrer" data-testid="link-contact-facebook">Facebook'ta Kerem'in Sağlıklı Dünyası <ArrowUpRight size={13} /></a>
+          <a href="https://www.facebook.com/kereminsagliklidunyasi" target="_blank" rel="noopener noreferrer" data-testid="link-contact-facebook">Facebook'ta Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ± <ArrowUpRight size={13} /></a>
         </div>
         <div className="contact-social-icons" aria-label="Sosyal medya ve e-posta">
-          <a href="mailto:kereminsagliklidunyasi@gmail.com,keremdemir.krmdmr@gmail.com" aria-label="İki e-posta adresine e-posta gönder" data-testid="link-contact-email-icon"><Mail size={19} aria-hidden="true" /></a>
-          <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram'da Kerem'in Sağlıklı Dünyası" data-testid="link-contact-instagram-icon"><SiInstagram size={19} aria-hidden="true" /></a>
-          <a href="https://www.facebook.com/kereminsagliklidunyasi" target="_blank" rel="noopener noreferrer" aria-label="Facebook'ta Kerem'in Sağlıklı Dünyası" data-testid="link-contact-facebook-icon"><SiFacebook size={19} aria-hidden="true" /></a>
+          <a href="mailto:kereminsagliklidunyasi@gmail.com,keremdemir.krmdmr@gmail.com" aria-label="Ä°ki e-posta adresine e-posta gÃ¶nder" data-testid="link-contact-email-icon"><Mail size={19} aria-hidden="true" /></a>
+          <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram'da Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ±" data-testid="link-contact-instagram-icon"><SiInstagram size={19} aria-hidden="true" /></a>
+          <a href="https://www.facebook.com/kereminsagliklidunyasi" target="_blank" rel="noopener noreferrer" aria-label="Facebook'ta Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ±" data-testid="link-contact-facebook-icon"><SiFacebook size={19} aria-hidden="true" /></a>
         </div>
       </aside>
       <div className="form-panel">
         <form onSubmit={handleSubmit} noValidate data-testid="form-contact">
           <div className="form-grid">
-            <div className="field"><label htmlFor="contact-name">Adın</label><input id="contact-name" name="name" autoComplete="name" required minLength={2} placeholder="Adını yaz" data-testid="input-contact-name" /></div>
+            <div className="field"><label htmlFor="contact-name">AdÄ±n</label><input id="contact-name" name="name" autoComplete="name" required minLength={2} placeholder="AdÄ±nÄ± yaz" data-testid="input-contact-name" /></div>
             <div className="field"><label htmlFor="contact-email">E-posta adresin</label><input id="contact-email" name="email" type="email" autoComplete="email" required placeholder="ornek@eposta.com" data-testid="input-contact-email" /></div>
-            <div className="field full"><label htmlFor="contact-subject">Konu</label><input id="contact-subject" name="subject" required minLength={2} placeholder="Mesajının konusu" data-testid="input-contact-subject" /></div>
-            <div className="field full"><label htmlFor="contact-message">Mesajın</label><textarea id="contact-message" name="message" required minLength={5} placeholder="Aklındakileri buraya yaz..." data-testid="input-contact-message" /></div>
+            <div className="field full"><label htmlFor="contact-subject">Konu</label><input id="contact-subject" name="subject" required minLength={2} placeholder="MesajÄ±nÄ±n konusu" data-testid="input-contact-subject" /></div>
+            <div className="field full"><label htmlFor="contact-message">MesajÄ±n</label><textarea id="contact-message" name="message" required minLength={5} placeholder="AklÄ±ndakileri buraya yaz..." data-testid="input-contact-message" /></div>
             <input type="text" name="website" tabIndex={-1} autoComplete="off" style={{ position: 'absolute', left: '-9999px' }} aria-hidden="true" />
           </div>
-          <p className="form-help">Mesajın doğrudan sahiplerin iki e-postasına iletilir ve panele düşer. Ayrıca bir cihaz işlemi gerekmez.</p>
+          <p className="form-help">MesajÄ±n doÄŸrudan sahiplerin iki e-postasÄ±na iletilir ve panele dÃ¼ÅŸer. AyrÄ±ca bir cihaz iÅŸlemi gerekmez.</p>
           {status && <p className={status.type === 'error' ? 'form-error' : 'form-status'} role="status" data-testid={`status-contact-${status.type}`}>{status.message}</p>}
-          <button type="submit" className="button-primary" disabled={busy} data-testid="button-contact-submit">{busy ? 'Gönderiliyor…' : 'Mesajı gönder'} <ArrowRight size={15} /></button>
+          <button type="submit" className="button-primary" disabled={busy} data-testid="button-contact-submit">{busy ? 'GÃ¶nderiliyorâ€¦' : 'MesajÄ± gÃ¶nder'} <ArrowRight size={15} /></button>
         </form>
       </div>
     </section>
@@ -326,16 +326,16 @@ function Contact() {
 
 function NotFoundPage() {
   return <Layout><section className="not-found container-wide">
-    <div className="eyebrow" style={{ justifyContent: 'center' }}>Burada değil</div>
-    <h1>Bu sayfayı bulamadık.</h1>
-    <p className="page-lede" style={{ margin: '0 auto 25px' }}>Adres değişmiş olabilir. Ana sayfadan devam edebilir ya da rehbere göz atabilirsin.</p>
-    <div className="actions" style={{ justifyContent: 'center' }}><Link href="/" className="button-primary" data-testid="link-not-found-home">Ana sayfaya dön <ArrowRight size={15} /></Link><Link href="/rehber" className="button-quiet" data-testid="link-not-found-guide">Rehberi aç</Link></div>
+    <div className="eyebrow" style={{ justifyContent: 'center' }}>Burada deÄŸil</div>
+    <h1>Bu sayfayÄ± bulamadÄ±k.</h1>
+    <p className="page-lede" style={{ margin: '0 auto 25px' }}>Adres deÄŸiÅŸmiÅŸ olabilir. Ana sayfadan devam edebilir ya da rehbere gÃ¶z atabilirsin.</p>
+    <div className="actions" style={{ justifyContent: 'center' }}><Link href="/" className="button-primary" data-testid="link-not-found-home">Ana sayfaya dÃ¶n <ArrowRight size={15} /></Link><Link href="/rehber" className="button-quiet" data-testid="link-not-found-guide">Rehberi aÃ§</Link></div>
   </section></Layout>;
 }
 
 function Router() {
   const [location] = useLocation();
-  const current = location.startsWith('/paylasim/") ? { title: "Instagram paylaşımı | Kerem'in Sağlıklı Dünyası", description: "Kerem"in Sağlıklı Dünyası Instagram paylaşımının tam metni ve kaynak medyası." } : pageMeta[location] ?? { title: "Sayfa bulunamadı | Kerem'in Sağlıklı Dünyası", description: 'Aradığın sayfa bulunamadı.' };
+  const current = location.startsWith('/paylasim/') ? { title: "Instagram paylaÅŸÄ±mÄ± | Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ±", description: "Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ± Instagram paylaÅŸÄ±mÄ±nÄ±n tam metni ve kaynak medyasÄ±." } : pageMeta[location] ?? { title: "Sayfa bulunamadÄ± | Kerem'in SaÄŸlÄ±klÄ± DÃ¼nyasÄ±", description: 'AradÄ±ÄŸÄ±n sayfa bulunamadÄ±.' };
   useEffect(() => {
     document.title = current.title;
     const description = document.querySelector('meta[name="description"]');
@@ -386,7 +386,7 @@ function HealthAssistant() {
     if (open) logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: 'smooth' });
   }, [messages, liveText, open]);
 
-  // Sayfa açıldığında daha önce bu cihazda yapılmış sohbeti geri yükle.
+  // Sayfa aÃ§Ä±ldÄ±ÄŸÄ±nda daha Ã¶nce bu cihazda yapÄ±lmÄ±ÅŸ sohbeti geri yÃ¼kle.
   useEffect(() => {
     let cancelled = false;
     void fetchHistory().then(items => {
@@ -410,7 +410,7 @@ function HealthAssistant() {
     setAttachment(null);
     const userMessage: ChatMessage = {
       role: 'user',
-      content: content || (currentAttachment ? `(${currentAttachment.type === 'image' ? 'görsel' : 'dosya'} eklendi: ${currentAttachment.name})` : ''),
+      content: content || (currentAttachment ? `(${currentAttachment.type === 'image' ? 'gÃ¶rsel' : 'dosya'} eklendi: ${currentAttachment.name})` : ''),
       attachment: currentAttachment ?? undefined,
     };
     const nextMessages = [...messages, userMessage];
@@ -422,9 +422,9 @@ function HealthAssistant() {
     const controller = new AbortController();
     controllerRef.current = controller;
     try {
-      // Model sayfa açılırken eğitiliyor; ilk çağrıda cache'lenir.
+      // Model sayfa aÃ§Ä±lÄ±rken eÄŸitiliyor; ilk Ã§aÄŸrÄ±da cache'lenir.
       const model = getModel();
-      // Son 6 turu konuşma bağlamı olarak geçir (bellek + takip sorusu desteği).
+      // Son 6 turu konuÅŸma baÄŸlamÄ± olarak geÃ§ir (bellek + takip sorusu desteÄŸi).
       const history: HistoryTurn[] = messages.slice(-6).map(m => ({
         role: m.role,
         content: m.content,
@@ -434,23 +434,23 @@ function HealthAssistant() {
       const prediction = predict(model, content || userMessage.content, history, personal);
       let answer = prediction.response;
       if (currentAttachment?.type === 'image') {
-        answer = `Görseli görebiliyorum (önizleme olarak). İçeriği tıbbi olarak yorumlamak için bir uzmana göstermek en doğrusu. Yine de sorunu tarif edersen yardımcı olmaya çalışırım.\n\n${answer}`;
+        answer = `GÃ¶rseli gÃ¶rebiliyorum (Ã¶nizleme olarak). Ä°Ã§eriÄŸi tÄ±bbi olarak yorumlamak iÃ§in bir uzmana gÃ¶stermek en doÄŸrusu. Yine de sorunu tarif edersen yardÄ±mcÄ± olmaya Ã§alÄ±ÅŸÄ±rÄ±m.\n\n${answer}`;
       }
 
-      // Yerel model emin değilse internetten (Wikipedia TR) özet çek.
+      // Yerel model emin deÄŸilse internetten (Wikipedia TR) Ã¶zet Ã§ek.
       if (prediction.shouldWebLookup) {
         const web = await webLookup(content, controller.signal).catch(() => null);
         if (web) {
-          answer = `Yerel bilgi havuzunda tam karşılığı yok, Wikipedia özeti:\n\n${web.text}\n\nKaynak: ${web.title} — ${web.source}\n\nBu bilgi genel bir ansiklopedi özetidir; sağlık kararları için bir profesyonele danışmak önemli.`;
+          answer = `Yerel bilgi havuzunda tam karÅŸÄ±lÄ±ÄŸÄ± yok, Wikipedia Ã¶zeti:\n\n${web.text}\n\nKaynak: ${web.title} â€” ${web.source}\n\nBu bilgi genel bir ansiklopedi Ã¶zetidir; saÄŸlÄ±k kararlarÄ± iÃ§in bir profesyonele danÄ±ÅŸmak Ã¶nemli.`;
         }
       }
 
-      // Kullanıcının mesajına tespit edilen intent'i etiketle (sonraki tur için bağlam).
+      // KullanÄ±cÄ±nÄ±n mesajÄ±na tespit edilen intent'i etiketle (sonraki tur iÃ§in baÄŸlam).
       setMessages(current => current.map((item, index) =>
         index === assistantIndex - 1 ? { ...item, intentTag: prediction.intent.tag } : item,
       ));
 
-      // Veri tabanına kaydet: kullanıcı mesajı + asistan yanıtı (fire-and-forget).
+      // Veri tabanÄ±na kaydet: kullanÄ±cÄ± mesajÄ± + asistan yanÄ±tÄ± (fire-and-forget).
       logMessage({
         role: 'user',
         content: userMessage.content,
@@ -468,7 +468,7 @@ function HealthAssistant() {
         usedContext: prediction.usedContext,
       });
 
-      // Doğal bir "yazıyor" hissi için yanıtı kelime kelime akıtalım.
+      // DoÄŸal bir "yazÄ±yor" hissi iÃ§in yanÄ±tÄ± kelime kelime akÄ±talÄ±m.
       const words = answer.split(/(\s+)/);
       let accumulated = '';
       for (const word of words) {
@@ -478,13 +478,13 @@ function HealthAssistant() {
         setMessages(current => current.map((item, index) =>
           index === assistantIndex ? { ...item, content: accumulated, intentTag: prediction.intent.tag } : item,
         ));
-        // Kelimeler arasında 18–40 ms rastgele bekle.
+        // Kelimeler arasÄ±nda 18â€“40 ms rastgele bekle.
         await new Promise(resolve => setTimeout(resolve, 18 + Math.random() * 22));
       }
       setRetryText('');
     } catch (cause) {
       if (cause instanceof Error && cause.name === 'AbortError') return;
-      setError(cause instanceof Error ? cause.message : 'Bir sorun oluştu. Lütfen yeniden dene.');
+      setError(cause instanceof Error ? cause.message : 'Bir sorun oluÅŸtu. LÃ¼tfen yeniden dene.');
       setMessages(current => current.filter((_, index) => index !== assistantIndex && index !== assistantIndex - 1));
     } finally {
       setStreaming(false);
@@ -514,15 +514,15 @@ function HealthAssistant() {
     {open && <section className="assistant-panel" role="dialog" aria-modal="false" aria-labelledby="assistant-title" data-testid="panel-health-assistant">
       <header className="assistant-header">
         <div className="assistant-mark" aria-hidden="true"><Leaf size={19} /></div>
-        <div><span className="assistant-kicker">İYİ YAŞAM SOHBETİ</span><h2 id="assistant-title">Aklındaki soruyu sor</h2></div>
+        <div><span className="assistant-kicker">Ä°YÄ° YAÅAM SOHBETÄ°</span><h2 id="assistant-title">AklÄ±ndaki soruyu sor</h2></div>
         <button type="button" className="assistant-icon-button" onClick={clearConversation} aria-label="Sohbeti temizle" data-testid="button-assistant-clear"><RotateCcw size={16} /></button>
-        <button type="button" className="assistant-icon-button" onClick={() => setOpen(false)} aria-label="Asistanı kapat" data-testid="button-assistant-close"><X size={18} /></button>
+        <button type="button" className="assistant-icon-button" onClick={() => setOpen(false)} aria-label="AsistanÄ± kapat" data-testid="button-assistant-close"><X size={18} /></button>
       </header>
-      <p className="assistant-notice" data-testid="notice-assistant-safety">Bu asistan genel bilgilendirme sunar; tanı koymaz veya kişisel tedavi önermez. Kişisel sağlık konularında bir sağlık profesyoneline danış.</p>
-      <div className="assistant-log" ref={logRef} role="log" aria-live="polite" aria-relevant="additions text" aria-label="Sohbet mesajları" data-testid="list-assistant-messages">
-        {!messages.length ? <div className="assistant-welcome" data-testid="empty-assistant-chat"><span>MERHABA</span><p>Beslenme, uyku, hareket veya günlük alışkanlıklarla ilgili genel bir soruyla başlayabilirsin.</p><div className="assistant-suggestions">{['Daha dengeli bir öğün nasıl kurabilirim?', 'Gün içinde hareket etmeye nasıl başlayabilirim?'].map((item, index) => <button key={item} type="button" onClick={() => void submitMessage(item)} disabled={streaming} data-testid={`button-assistant-suggestion-${index + 1}`}>{item}</button>)}</div></div> :
-          messages.map((message, index) => <div className={`assistant-message ${message.role}`} key={`${index}-${message.role}`} data-testid={`message-assistant-${message.role}-${index + 1}`}><span>{message.role === 'user' ? 'Sen' : 'İyi yaşam asistanı'}</span><p>{message.content || (streaming && index === messages.length - 1 ? 'Yanıt hazırlanıyor…' : '')}</p></div>)}
-        {streaming && <span className="assistant-stream-status" role="status" data-testid="status-assistant-streaming">Yanıt yazılıyor</span>}
+      <p className="assistant-notice" data-testid="notice-assistant-safety">Bu asistan genel bilgilendirme sunar; tanÄ± koymaz veya kiÅŸisel tedavi Ã¶nermez. KiÅŸisel saÄŸlÄ±k konularÄ±nda bir saÄŸlÄ±k profesyoneline danÄ±ÅŸ.</p>
+      <div className="assistant-log" ref={logRef} role="log" aria-live="polite" aria-relevant="additions text" aria-label="Sohbet mesajlarÄ±" data-testid="list-assistant-messages">
+        {!messages.length ? <div className="assistant-welcome" data-testid="empty-assistant-chat"><span>MERHABA</span><p>Beslenme, uyku, hareket veya gÃ¼nlÃ¼k alÄ±ÅŸkanlÄ±klarla ilgili genel bir soruyla baÅŸlayabilirsin.</p><div className="assistant-suggestions">{['Daha dengeli bir Ã¶ÄŸÃ¼n nasÄ±l kurabilirim?', 'GÃ¼n iÃ§inde hareket etmeye nasÄ±l baÅŸlayabilirim?'].map((item, index) => <button key={item} type="button" onClick={() => void submitMessage(item)} disabled={streaming} data-testid={`button-assistant-suggestion-${index + 1}`}>{item}</button>)}</div></div> :
+          messages.map((message, index) => <div className={`assistant-message ${message.role}`} key={`${index}-${message.role}`} data-testid={`message-assistant-${message.role}-${index + 1}`}><span>{message.role === 'user' ? 'Sen' : 'Ä°yi yaÅŸam asistanÄ±'}</span><p>{message.content || (streaming && index === messages.length - 1 ? 'YanÄ±t hazÄ±rlanÄ±yorâ€¦' : '')}</p></div>)}
+        {streaming && <span className="assistant-stream-status" role="status" data-testid="status-assistant-streaming">YanÄ±t yazÄ±lÄ±yor</span>}
         <span className="sr-only" aria-live="polite" data-testid="status-assistant-live">{liveText}</span>
       </div>
       {error && <div className="assistant-error" role="alert" data-testid="status-assistant-error"><span>{error}</span><button type="button" onClick={() => void submitMessage(retryText)} disabled={streaming || !retryText} data-testid="button-assistant-retry">Yeniden dene <RotateCcw size={14} /></button></div>}
@@ -530,12 +530,12 @@ function HealthAssistant() {
         <div className="assistant-attachment-preview" data-testid="preview-attachment">
           {attachment.type === 'image' ? <img src={attachment.dataUrl} alt={attachment.name} /> : <Paperclip size={16} />}
           <span>{attachment.name}</span>
-          <button type="button" onClick={() => setAttachment(null)} aria-label="Eki kaldır" data-testid="button-remove-attachment"><X size={14} /></button>
+          <button type="button" onClick={() => setAttachment(null)} aria-label="Eki kaldÄ±r" data-testid="button-remove-attachment"><X size={14} /></button>
         </div>
       )}
       <form className="assistant-form" onSubmit={(event) => { event.preventDefault(); void submitMessage(draft); }} data-testid="form-assistant-chat">
         <label className="sr-only" htmlFor="assistant-message">Sorunu yaz</label>
-        <textarea id="assistant-message" value={draft} onChange={event => setDraft(event.target.value.slice(0, 4000))} onKeyDown={handleKeyDown} maxLength={4000} rows={2} placeholder="Aklındaki soruyu yaz…" disabled={streaming} data-testid="input-assistant-message" />
+        <textarea id="assistant-message" value={draft} onChange={event => setDraft(event.target.value.slice(0, 4000))} onKeyDown={handleKeyDown} maxLength={4000} rows={2} placeholder="AklÄ±ndaki soruyu yazâ€¦" disabled={streaming} data-testid="input-assistant-message" />
         <input ref={fileInputRef} type="file" accept="image/*,.pdf,.txt" style={{ display: 'none' }} onChange={(e) => {
           const file = e.target.files?.[0];
           if (!file) return;
@@ -546,15 +546,15 @@ function HealthAssistant() {
           e.target.value = '';
         }} data-testid="input-chat-file" />
         <div className="assistant-form-bottom">
-          <span data-testid="text-assistant-character-count">{draft.length} / 4000 · Enter ile gönder</span>
+          <span data-testid="text-assistant-character-count">{draft.length} / 4000 Â· Enter ile gÃ¶nder</span>
           <div style={{ display: 'flex', gap: 6 }}>
             <button type="button" className="assistant-icon-button" onClick={() => fileInputRef.current?.click()} aria-label="Dosya ekle" disabled={streaming} data-testid="button-attach"><Paperclip size={16} /></button>
-            <button type="submit" aria-label="Mesajı gönder" disabled={streaming || (!draft.trim() && !attachment)} data-testid="button-assistant-send">{streaming ? <span className="assistant-pulse" aria-label="Yanıt bekleniyor" /> : <Send size={17} aria-hidden="true" />}</button>
+            <button type="submit" aria-label="MesajÄ± gÃ¶nder" disabled={streaming || (!draft.trim() && !attachment)} data-testid="button-assistant-send">{streaming ? <span className="assistant-pulse" aria-label="YanÄ±t bekleniyor" /> : <Send size={17} aria-hidden="true" />}</button>
           </div>
         </div>
       </form>
     </section>}
-    <button className={`assistant-launcher${open ? ' is-open' : ''}`} type="button" onClick={() => setOpen(value => !value)} aria-expanded={open} aria-controls="assistant-title" aria-label={open ? 'İyi yaşam asistanını kapat' : 'İyi yaşam asistanına sor'} data-testid="button-assistant-launcher">
+    <button className={`assistant-launcher${open ? ' is-open' : ''}`} type="button" onClick={() => setOpen(value => !value)} aria-expanded={open} aria-controls="assistant-title" aria-label={open ? 'Ä°yi yaÅŸam asistanÄ±nÄ± kapat' : 'Ä°yi yaÅŸam asistanÄ±na sor'} data-testid="button-assistant-launcher">
       {open ? <X size={21} aria-hidden="true" /> : <><MessageCircle size={20} aria-hidden="true" /><span>Bir soru sor</span></>}
     </button>
   </div>;

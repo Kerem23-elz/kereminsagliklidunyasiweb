@@ -1,0 +1,27 @@
+# Kerem'in Sağlıklı Dünyası - yerel ortam ayarları
+# Frontend'i çalıştırırken PORT=5000, API'yi çalıştırırken PORT=5001 kullan.
+
+# Frontend / Vite
+PORT=5000
+BASE_PATH=/
+API_PROXY_URL=http://localhost:5001
+
+# API sunucusu (PostgreSQL varsa doldur)
+# DATABASE_URL=postgresql://kullanici:sifre@localhost:5432/kerem_saglikli_dunya
+
+# Admin paneli
+ADMIN_PANEL_PASSWORD=admin2323
+
+# Google isteğe bağlıdır
+# GOOGLE_CLIENT_ID=
+# VITE_GOOGLE_CLIENT_ID=
+
+# E-posta isteğe bağlıdır; boş bırakılırsa mesajlar yerel olarak panele kaydedilir
+# SMTP_HOST=smtp.gmail.com
+# SMTP_PORT=465
+# SMTP_USER=
+# SMTP_PASS=
+# SMTP_FROM=Kerem'in Sağlıklı Dünyası <noreply@example.com>
+
+# Oturum güvenliği için üretimde uzun rastgele bir değer kullan
+SESSION_SECRET=yerel-gelistirme-oturum-anahtari

@@ -7,7 +7,8 @@
     },
     "kerem-saglikli-dunya": {
       "root": "artifacts/kerem-saglikli-dunya",
-      "framework": "vite"
+      "framework": "vite",
+      "outputDirectory": "dist/public"
     },
     "mockup-sandbox": {
       "root": "artifacts/mockup-sandbox",

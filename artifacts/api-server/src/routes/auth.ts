@@ -46,7 +46,7 @@ router.post("/auth/register", async (req, res): Promise<void> => {
     res.json({ user: publicUser(user) });
   } catch (error) {
     req.log.error({ err: error }, "register failed");
-    res.status(500).json({ error: "Kayıt tamamlanamadı." });
+    res.status(500).json({ error: "Kayıt tamamlanamadı.", detail: String(error) });
   }
 });
 

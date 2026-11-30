@@ -54,6 +54,25 @@ export async function sendContactEmail(payload: {
   }
 }
 
+export async function sendPasswordResetEmail(to: string, resetUrl: string): Promise<{ sent: boolean }> {
+  const t = getTransporter();
+  if (!t) return { sent: false };
+  const from = process.env.SMTP_FROM || "Kerem'in Sağlıklı Dünyası <noreply@example.com>";
+  try {
+    await t.sendMail({
+      from,
+      to,
+      subject: "Şifre Sıfırlama — Kerem'in Sağlıklı Dünyası",
+      text: `Şifreni sıfırlamak için aşağıdaki linke tıkla (1 saat geçerli):\n\n${resetUrl}\n\nBu isteği sen yapmadıysan bu e-postayı yoksay.`,
+      html: `<p>Şifreni sıfırlamak için aşağıdaki butona tıkla (1 saat geçerli):</p><p><a href="${resetUrl}" style="background:#22c55e;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;display:inline-block">Şifremi Sıfırla</a></p><p style="color:#888;font-size:12px">Bu isteği sen yapmadıysan bu e-postayı yoksay.</p>`,
+    });
+    return { sent: true };
+  } catch (error) {
+    logger.error({ err: error }, "Şifre sıfırlama e-postası gönderilemedi");
+    return { sent: false };
+  }
+}
+
 function escape(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }

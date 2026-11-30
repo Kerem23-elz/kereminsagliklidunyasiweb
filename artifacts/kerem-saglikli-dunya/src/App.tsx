@@ -14,6 +14,7 @@ import { AuthProvider, useAuth } from '@/auth/auth-context';
 import { AuthPage } from '@/pages/auth-page';
 import { AccountPage } from '@/pages/account-page';
 import { AdminPage } from '@/pages/admin-page';
+import { ResetPasswordPage } from '@/pages/reset-password-page';
 
 const queryClient = new QueryClient();
 const instagram = 'https://www.instagram.com/kereminsagliklidunyasi';
@@ -353,6 +354,7 @@ function Router() {
       <Route path="/iletisim" component={Contact} />
       <Route path="/paylasim/:id" component={PostDetail} />
       <Route path="/giris"><Layout><AuthPage /></Layout></Route>
+      <Route path="/sifre-sifirla"><Layout><ResetPasswordPage /></Layout></Route>
       <Route path="/hesap"><Layout><AccountPage /></Layout></Route>
       <Route path="/admin"><Layout><AdminPage /></Layout></Route>
       <Route component={NotFoundPage} />
@@ -437,11 +439,33 @@ function HealthAssistant() {
         answer = `Görseli görebiliyorum (önizleme olarak). İçeriği tıbbi olarak yorumlamak için bir uzmana göstermek en doğrusu. Yine de sorunu tarif edersen yardımcı olmaya çalışırım.\n\n${answer}`;
       }
 
-      // Yerel model emin değilse internetten (Wikipedia TR) özet çek.
+      // Yerel model emin değilse: önce OpenAI API, sonra Wikipedia özeti.
       if (prediction.shouldWebLookup) {
-        const web = await webLookup(content, controller.signal).catch(() => null);
-        if (web) {
-          answer = `Yerel bilgi havuzunda tam karşılığı yok, Wikipedia özeti:\n\n${web.text}\n\nKaynak: ${web.title} — ${web.source}\n\nBu bilgi genel bir ansiklopedi özetidir; sağlık kararları için bir profesyonele danışmak önemli.`;
+        const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? '';
+        let usedAI = false;
+        try {
+          const aiHistory = history.slice(-6).map(h => ({ role: h.role, content: h.content }));
+          const aiRes = await fetch(`${API_URL}/api/chat/ai`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: content || userMessage.content, history: aiHistory }),
+            signal: controller.signal,
+          });
+          if (aiRes.ok) {
+            const aiData = await aiRes.json() as { reply?: string };
+            if (aiData.reply) {
+              answer = aiData.reply;
+              usedAI = true;
+            }
+          }
+        } catch {
+          // AI servisi yoksa Wikipedia'ya düş
+        }
+        if (!usedAI) {
+          const web = await webLookup(content, controller.signal).catch(() => null);
+          if (web) {
+            answer = `Yerel bilgi havuzunda tam karşılığı yok, Wikipedia özeti:\n\n${web.text}\n\nKaynak: ${web.title} — ${web.source}\n\nBu bilgi genel bir ansiklopedi özetidir; sağlık kararları için bir profesyonele danışmak önemli.`;
+          }
         }
       }
 

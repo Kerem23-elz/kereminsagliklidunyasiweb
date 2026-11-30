@@ -21,14 +21,12 @@ const registerSchema = z.object({
   email: z.email(),
   password: z.string().min(8).max(200),
   name: z.string().min(2).max(80).optional(),
-  kvkkAccepted: z.literal(true, { error: "KVKK metnini onaylamanız zorunludur." }),
 });
 
 router.post("/auth/register", async (req, res): Promise<void> => {
   const parsed = registerSchema.safeParse(req.body);
   if (!parsed.success) {
-    const kvkkError = parsed.error.issues.find(i => i.path.includes("kvkkAccepted"));
-    res.status(400).json({ error: kvkkError?.message ?? "E-posta, isim veya şifre geçersiz." });
+    res.status(400).json({ error: "E-posta, isim veya şifre geçersiz." });
     return;
   }
   const email = parsed.data.email.toLowerCase();

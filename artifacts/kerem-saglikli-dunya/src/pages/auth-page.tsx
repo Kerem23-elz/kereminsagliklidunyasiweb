@@ -10,10 +10,11 @@ declare global {
   }
 }
 
-export function AuthPage() {
-  const [mode, setMode] = useState<'login' | 'register'>('login');
+export function AuthPage({ initialMode = 'login' }: { initialMode?: 'login' | 'register' }) {
+  const [mode, setMode] = useState<'login' | 'register'>(initialMode);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -52,13 +53,25 @@ export function AuthPage() {
     return () => clearInterval(timer);
   }, [loginGoogle, setLocation]);
 
+  function changeMode(nextMode: 'login' | 'register') {
+    setMode(nextMode);
+    setConfirmPassword('');
+    setError(null);
+    setLocation(nextMode === 'register' ? '/kayit' : '/giris');
+  }
+
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     setError(null);
     setBusy(true);
     try {
-      if (mode === 'login') await loginEmail(email, password);
-      else await registerEmail(email, password, name || undefined);
+      const normalizedEmail = email.trim().toLowerCase();
+      if (mode === 'login') {
+        await loginEmail(normalizedEmail, password);
+      } else {
+        if (password !== confirmPassword) throw new Error('Şifreler eşleşmiyor.');
+        await registerEmail(normalizedEmail, password, name.trim() || undefined);
+      }
       setLocation('/hesap');
     } catch (err) {
       setError((err as Error).message);
@@ -70,27 +83,33 @@ export function AuthPage() {
   return (
     <section className="auth-wrap container-wide" data-testid="page-auth">
       <div className="auth-card">
-        <div className="auth-tabs" role="tablist">
-          <button type="button" role="tab" aria-selected={mode === 'login'} className={mode === 'login' ? 'active' : ''} onClick={() => setMode('login')} data-testid="tab-login">Giriş yap</button>
-          <button type="button" role="tab" aria-selected={mode === 'register'} className={mode === 'register' ? 'active' : ''} onClick={() => setMode('register')} data-testid="tab-register">Kayıt ol</button>
+        <div className="auth-tabs" role="tablist" aria-label="Hesap işlemi">
+          <button type="button" role="tab" aria-selected={mode === 'login'} className={mode === 'login' ? 'active' : ''} onClick={() => changeMode('login')} data-testid="tab-login">Giriş yap</button>
+          <button type="button" role="tab" aria-selected={mode === 'register'} className={mode === 'register' ? 'active' : ''} onClick={() => changeMode('register')} data-testid="tab-register">Kayıt ol</button>
         </div>
-        <h1 className="page-heading" style={{ marginBottom: 6 }}>Sağlıklı Yaşam ID</h1>
-        <p className="page-lede" style={{ marginBottom: 20 }}>Kişiye özel asistan, geçmiş sohbetler ve kaydın için bir hesap aç.</p>
+        <h1 className="page-heading" style={{ marginBottom: 6 }}>{mode === 'register' ? 'Hesabını oluştur' : 'Sağlıklı Yaşam ID'}</h1>
+        <p className="page-lede" style={{ marginBottom: 20 }}>{mode === 'register' ? 'Kişisel hesabını oluştur; sohbet geçmişin ve tercihlerin sana özel olarak saklansın.' : 'Hesabına giriş yaparak sohbet geçmişine ve kayıtlı tercihlerine ulaş.'}</p>
         <form onSubmit={handleSubmit} className="auth-form" data-testid="form-auth">
           {mode === 'register' && (
             <div className="field">
               <label htmlFor="auth-name">Adın</label>
-              <input id="auth-name" value={name} onChange={e => setName(e.target.value)} placeholder="Adın (opsiyonel)" data-testid="input-auth-name" />
+              <input id="auth-name" autoComplete="name" value={name} onChange={e => setName(e.target.value)} placeholder="Adın (opsiyonel)" data-testid="input-auth-name" />
             </div>
           )}
           <div className="field">
             <label htmlFor="auth-email">E-posta</label>
-            <input id="auth-email" type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="ornek@eposta.com" data-testid="input-auth-email" />
+            <input id="auth-email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="ornek@eposta.com" data-testid="input-auth-email" />
           </div>
           <div className="field">
             <label htmlFor="auth-password">Şifre</label>
-            <input id="auth-password" type="password" required minLength={8} value={password} onChange={e => setPassword(e.target.value)} placeholder="En az 8 karakter" data-testid="input-auth-password" />
+            <input id="auth-password" type="password" autoComplete={mode === 'register' ? 'new-password' : 'current-password'} required minLength={8} value={password} onChange={e => setPassword(e.target.value)} placeholder="En az 8 karakter" data-testid="input-auth-password" />
           </div>
+          {mode === 'register' && (
+            <div className="field">
+              <label htmlFor="auth-confirm-password">Şifreyi tekrar gir</label>
+              <input id="auth-confirm-password" type="password" autoComplete="new-password" required minLength={8} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="Şifreni tekrar gir" data-testid="input-auth-confirm-password" />
+            </div>
+          )}
           {error && <p className="form-error" role="alert" data-testid="status-auth-error">{error}</p>}
           <button type="submit" className="button-primary" disabled={busy} data-testid="button-auth-submit">
             {busy ? 'İşleniyor…' : mode === 'login' ? 'Giriş yap' : 'Hesap oluştur'}

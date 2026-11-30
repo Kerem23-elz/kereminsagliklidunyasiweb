@@ -23,7 +23,8 @@ const pageMeta: Record<string, { title: string; description: string }> = {
   '/hakkimda': { title: "Hakkımda | Kerem'in Sağlıklı Dünyası", description: "Kerem'in Sağlıklı Dünyası projesinin yaklaşımını ve ne için var olduğunu keşfet." },
   '/rehber': { title: "İyi Yaşam Rehberi | Kerem'in Sağlıklı Dünyası", description: 'Dengeli beslenme, hareket, uyku ve günlük alışkanlıklar üzerine genel bilgilendirici rehber.' },
   '/iletisim': { title: "İletişim | Kerem'in Sağlıklı Dünyası", description: "Kerem'in Sağlıklı Dünyası ile iletişime geç. Mesajın doğrudan sahiplerine iletilir." },
-  '/giris': { title: 'Giriş yap | Sağlıklı Yaşam ID', description: 'Sağlıklı Yaşam ID ile giriş yap veya yeni hesap oluştur.' },
+  '/giris': { title: 'Giriş yap | Sağlıklı Yaşam ID', description: 'Sağlıklı Yaşam ID hesabına giriş yap.' },
+  '/kayit': { title: 'Hesap oluştur | Sağlıklı Yaşam ID', description: 'Sağlıklı Yaşam ID için kullanıcı hesabı oluştur.' },
   '/hesap': { title: 'Hesabım | Sağlıklı Yaşam ID', description: 'Hesap bilgilerini ve asistan tercihlerini yönet.' },
   '/admin': { title: 'Admin paneli', description: 'Yönetim paneli.' },
 };
@@ -61,9 +62,14 @@ function Header() {
             <span>#{user.id}</span>
           </Link>
         ) : (
-          <Link href="/giris" className="nav-user" onClick={() => setOpen(false)} data-testid="link-nav-login">
-            <UserIcon size={16} aria-hidden="true" /> Giriş
-          </Link>
+          <>
+            <Link href="/giris" className="nav-user" onClick={() => setOpen(false)} data-testid="link-nav-login">
+              <UserIcon size={16} aria-hidden="true" /> Giriş
+            </Link>
+            <Link href="/kayit" className="nav-user" aria-current={path === '/kayit' ? 'page' : undefined} onClick={() => setOpen(false)} data-testid="link-nav-register">
+              Kayıt ol
+            </Link>
+          </>
         )}
       </nav>
     </div>
@@ -354,7 +360,8 @@ function Router() {
       <Route path="/iletisim" component={Contact} />
       <Route path="/paylasim/:id" component={PostDetail} />
       <Route path="/giris"><Layout><AuthPage /></Layout></Route>
-      <Route path="/sifre-sifirla"><Layout><ResetPasswordPage /></Layout></Route>
+      <Route path="/kayit"><Layout><AuthPage initialMode="register" /></Layout></Route>
+      <Route path="/sifre-sifirla"><ResetPasswordPage /></Route>
       <Route path="/hesap"><Layout><AccountPage /></Layout></Route>
       <Route path="/admin"><Layout><AdminPage /></Layout></Route>
       <Route component={NotFoundPage} />
@@ -439,33 +446,11 @@ function HealthAssistant() {
         answer = `Görseli görebiliyorum (önizleme olarak). İçeriği tıbbi olarak yorumlamak için bir uzmana göstermek en doğrusu. Yine de sorunu tarif edersen yardımcı olmaya çalışırım.\n\n${answer}`;
       }
 
-      // Yerel model emin değilse: önce OpenAI API, sonra Wikipedia özeti.
+      // Yerel model emin değilse internetten (Wikipedia TR) özet çek.
       if (prediction.shouldWebLookup) {
-        const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? '';
-        let usedAI = false;
-        try {
-          const aiHistory = history.slice(-6).map(h => ({ role: h.role, content: h.content }));
-          const aiRes = await fetch(`${API_URL}/api/chat/ai`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ message: content || userMessage.content, history: aiHistory }),
-            signal: controller.signal,
-          });
-          if (aiRes.ok) {
-            const aiData = await aiRes.json() as { reply?: string };
-            if (aiData.reply) {
-              answer = aiData.reply;
-              usedAI = true;
-            }
-          }
-        } catch {
-          // AI servisi yoksa Wikipedia'ya düş
-        }
-        if (!usedAI) {
-          const web = await webLookup(content, controller.signal).catch(() => null);
-          if (web) {
-            answer = `Yerel bilgi havuzunda tam karşılığı yok, Wikipedia özeti:\n\n${web.text}\n\nKaynak: ${web.title} — ${web.source}\n\nBu bilgi genel bir ansiklopedi özetidir; sağlık kararları için bir profesyonele danışmak önemli.`;
-          }
+        const web = await webLookup(content, controller.signal).catch(() => null);
+        if (web) {
+          answer = `Yerel bilgi havuzunda tam karşılığı yok, Wikipedia özeti:\n\n${web.text}\n\nKaynak: ${web.title} — ${web.source}\n\nBu bilgi genel bir ansiklopedi özetidir; sağlık kararları için bir profesyonele danışmak önemli.`;
         }
       }
 

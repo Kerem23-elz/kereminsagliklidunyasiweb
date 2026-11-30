@@ -41,7 +41,7 @@ router.post("/auth/register", async (req, res): Promise<void> => {
     const passwordHash = await bcrypt.hash(parsed.data.password, 10);
     const [user] = await db
       .insert(usersTable)
-      .values({ email, name: parsed.data.name ?? null, passwordHash, authProvider: "email", kvkkAcceptedAt: new Date() })
+      .values({ email, name: parsed.data.name ?? null, passwordHash, authProvider: "email" })
       .returning();
     const sid = await createSession(user.id);
     setSessionCookie(res, sid);

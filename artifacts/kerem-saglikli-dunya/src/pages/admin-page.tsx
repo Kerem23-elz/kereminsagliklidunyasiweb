@@ -81,7 +81,7 @@ export function AdminPage() {
             {error && <p className="form-error" role="alert">{error}</p>}
             <button type="submit" className="button-primary" data-testid="button-admin-login">Giriş</button>
           </form>
-          <p className="form-help" style={{ marginTop: 14 }}>Admin hesabın yoksa önce <a href="/giris">giriş sayfasından e-posta ile kayıt ol</a> ve yetkili admin e-postanı kullan. Ardından burada hesap şifren ve panel şifrenle giriş yap. Google hesabı kullanıyorsan hesap şifresini boş bırakabilirsin.</p>
+          <p className="form-help" style={{ marginTop: 14 }}>Google ile daha önce girmediysen önce <a href="/giris">giriş sayfasından</a> Google ile gir, sonra bu panelde sadece panel şifresini iste.</p>
         </div>
       </section>
     );

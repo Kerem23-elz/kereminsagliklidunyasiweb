@@ -3,6 +3,7 @@ import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { db, usersTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
+import crypto from "node:crypto";
 import {
   SESSION_COOKIE,
   createSession,
@@ -12,6 +13,7 @@ import {
   clearSessionCookie,
   isAdminEmail,
 } from "../lib/auth";
+import { sendPasswordResetEmail } from "../lib/mailer";
 
 const router: IRouter = Router();
 
@@ -143,6 +145,59 @@ router.post("/auth/google", async (req, res): Promise<void> => {
   } catch (error) {
     req.log.error({ err: error }, "google auth failed");
     res.status(500).json({ error: "Google girişi tamamlanamadı." });
+  }
+});
+
+const forgotSchema = z.object({ email: z.email() });
+
+router.post("/auth/forgot-password", async (req, res): Promise<void> => {
+  const parsed = forgotSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Geçersiz e-posta." });
+    return;
+  }
+  const email = parsed.data.email.toLowerCase();
+  // Kullanıcı var mı yok mu söyleme (güvenlik için her zaman aynı mesaj).
+  res.json({ ok: true, message: "E-posta adresin kayıtlıysa sıfırlama linki gönderildi." });
+  try {
+    const rows = await db.select().from(usersTable).where(eq(usersTable.email, email)).limit(1);
+    const user = rows[0];
+    if (!user || user.authProvider !== "email") return;
+    const token = crypto.randomBytes(32).toString("hex");
+    const expiry = new Date(Date.now() + 60 * 60 * 1000); // 1 saat
+    await db.update(usersTable).set({ resetToken: token, resetTokenExpiry: expiry }).where(eq(usersTable.id, user.id));
+    const origin = process.env.FRONTEND_URL || req.headers.origin || "https://kereminsagliklidunyasi.vercel.app";
+    const resetUrl = `${origin}/sifre-sifirla?token=${token}`;
+    await sendPasswordResetEmail(email, resetUrl);
+  } catch (error) {
+    req.log.error({ err: error }, "forgot-password failed");
+  }
+});
+
+const resetSchema = z.object({
+  token: z.string().min(10),
+  password: z.string().min(8).max(200),
+});
+
+router.post("/auth/reset-password", async (req, res): Promise<void> => {
+  const parsed = resetSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Geçersiz token veya şifre çok kısa (en az 8 karakter)." });
+    return;
+  }
+  try {
+    const rows = await db.select().from(usersTable).where(eq(usersTable.resetToken, parsed.data.token)).limit(1);
+    const user = rows[0];
+    if (!user || !user.resetTokenExpiry || user.resetTokenExpiry < new Date()) {
+      res.status(400).json({ error: "Link geçersiz veya süresi dolmuş. Lütfen yeniden şifre sıfırlama isteği gönder." });
+      return;
+    }
+    const passwordHash = await bcrypt.hash(parsed.data.password, 10);
+    await db.update(usersTable).set({ passwordHash, resetToken: null, resetTokenExpiry: null }).where(eq(usersTable.id, user.id));
+    res.json({ ok: true, message: "Şifren başarıyla güncellendi. Şimdi giriş yapabilirsin." });
+  } catch (error) {
+    req.log.error({ err: error }, "reset-password failed");
+    res.status(500).json({ error: "Şifre sıfırlanamadı." });
   }
 });
 

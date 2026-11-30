@@ -16,7 +16,11 @@ const baseIntents: Intent[] = [
     patterns: [
       'merhaba', 'selam', 'günaydın', 'iyi günler', 'iyi akşamlar',
       'selamlar', 'hey', 'nasılsın', 'merhabalar', 'kolay gelsin',
-      'selam nasılsın', 'merhaba nasılsın',
+      'selam nasılsın', 'merhaba nasılsın', 'naber', 'ne haber',
+      'merhaba canım', 'selam canım', 'merhaba asistan', 'selam asistan',
+      'iyi sabahlar', 'iyi geceler', 'hayırlı günler', 'hayırlı sabahlar',
+      'yardım edebilir misin', 'bir şey soracaktım', 'sana bir şey sormak istiyorum',
+      'yardımına ihtiyacım var', 'merhaba yardım lazım',
     ],
     responses: [
       'Merhaba! Sağlıklı yaşam, beslenme, uyku veya hareketle ilgili aklına takılan bir şey varsa yazabilirsin.',
@@ -28,6 +32,8 @@ const baseIntents: Intent[] = [
     patterns: [
       'görüşürüz', 'hoşça kal', 'bay bay', 'kendine iyi bak',
       'teşekkürler görüşürüz', 'sonra konuşuruz', 'iyi günler görüşürüz',
+      'elveda', 'güle güle', 'iyi geceler hoşça kal', 'kapatıyorum',
+      'çıkıyorum', 'görüşmek üzere', 'sonraya', 'sonra görüşürüz',
     ],
     responses: [
       'Kendine iyi bak! Küçük bir adım bile değerli — yarın yine burada olurum.',
@@ -38,7 +44,10 @@ const baseIntents: Intent[] = [
     tag: 'tesekkur',
     patterns: [
       'teşekkürler', 'sağ ol', 'çok teşekkür ederim', 'eyvallah',
-      'sağolasın', 'minnettarım', 'teşekkür ederim',
+      'sağolasın', 'minnettarım', 'teşekkür ederim', 'teşekkürler çok işime yaradı',
+      'harika', 'mükemmel', 'süper', 'çok güzel', 'işe yaradı', 'yardımcı oldun',
+      'anladım teşekkürler', 'tamam anladım', 'çok yardımcı oldun', 'eline sağlık',
+      'tamamdır', 'oldu tamam', 'bilgi için teşekkürler',
     ],
     responses: [
       'Rica ederim. Yardımcı olabildiysem ne mutlu.',
@@ -56,6 +65,12 @@ const baseIntents: Intent[] = [
       'öğün planlaması', 'besin çeşitliliği', 'ne tür yiyecek yemeliyim',
       'sağlıklı bir gün menüsü', 'ne kadar yemek yemeliyim',
       'yemek seçimi', 'besleyici öğün', 'sağlıklı porsiyon',
+      'nasıl sağlıklı yerim', 'yemek düzenim bozuk', 'düzensiz besleniyorum',
+      'ne tür beslenmeliyim', 'beslenme düzenim nasıl olmalı',
+      'hangi yiyecekler sağlıklı', 'vücuduma iyi gelen yiyecekler',
+      'sağlıklı yemek tarifleri', 'hafif öğün', 'hafif ama doyurucu yemek',
+      'sağlıklı yaşam için beslenme', 'sağlıklı diyet listesi',
+      'günlük beslenme programı', 'öğün atlamak zararlı mı', 'öğün atlıyorum',
     ],
     responses: [
       'Dengeli bir tabağı 4 parçaya bölmeyi düşünebilirsin: yarısı sebze ve meyve, çeyreği tam tahıl (bulgur, yulaf, esmer pirinç), çeyreği protein (yumurta, baklagil, balık, tavuk, mercimek). Yanına bir parça sağlıklı yağ (zeytinyağı, ceviz, avokado). Tek bir öğünü değil, haftanın genelini düşünmek daha kolay.',
@@ -173,6 +188,11 @@ const baseIntents: Intent[] = [
       'rem uykusu', 'derin uyku az', 'melatonin', 'uyku ritmi',
       'uyku hijyeni', 'yatma saati', 'erken yatmak', 'sabah yorgun uyanıyorum',
       'uyku apnesi', 'horlama', 'uyku bozukluğu',
+      'gece geç yatıyorum', 'yatamıyorum', 'uykuya dalamıyorum',
+      'sabah kalkmak zor', 'erken uyanıyorum', 'uyku düzenim bozuk',
+      'ne zaman yatmalıyım', 'öğleden sonra uyuyabilir miyim',
+      'şekerleme yapmak', 'kısa uyku iyi mi', 'power nap', 'öğle uykusu',
+      'uyku ilacı zararlı mı', 'uykusuzluk çekiyorum', 'sabah kalkamaıyorum',
     ],
     responses: [
       'Uykunun temel kuralları: (1) her gün aynı saatte yat ve kalk, (2) yatmadan 1 saat önce ekranları azalt, (3) odayı serin (18–20°C) ve karanlık tut, (4) kafeini öğleden sonra kes, (5) yatmadan 2–3 saat önce ağır yemek yeme. 3 haftalık tutarlılık çoğu insanda büyük fark yaratır.',
@@ -210,6 +230,12 @@ const baseIntents: Intent[] = [
       'nefes egzersizi', 'meditasyon', 'mindfulness', 'farkındalık',
       'stres atmak', 'sakinleşmek', 'öfke kontrolü', 'duygusal yeme',
       'iş stresi', 'sınav stresi', 'tükenmişlik', 'burnout',
+      'bunalıyorum', 'kafam karışık', 'çok yoruldum', 'ne yapacağımı bilmiyorum',
+      'duygusal açıdan yorgunum', 'içimde bir sıkıntı var',
+      'kaygılanıyorum', 'endişe verici düşünceler', 'olumsuz düşünceler',
+      'kendimi kötü hissediyorum', 'moralim bozuk', 'depresif hissediyorum',
+      'mutsuzum', 'neşesizim', 'keyifsizim', 'isteksizim her şeyden',
+      'zihinsel yorgunluk', 'psikolojik destek', 'ne yapmalıyım',
     ],
     responses: [
       'Stres anında ilk yardım: 4-7-8 nefes tekniği (4 saniye burundan al, 7 saniye tut, 8 saniye ağızdan ver, 4 tekrar). Daha uzun vadede: düzenli hareket, dışarıda 15 dakikalık ışık, günlük tutmak ve yakın birine konuşmak güçlü etkenler. Kaygı günlük yaşamını belirgin biçimde etkiliyorsa bir sağlık profesyoneliyle görüşmek önemli.',
@@ -609,6 +635,134 @@ const baseIntents: Intent[] = [
       'Diş: Günde 2 kez 2 dakika floridli diş macunuyla fırçalama + her gün diş ipi + 6 ayda bir diş hekimi kontrolü (ağız sağlığı değerlendirmesi + gerekirse detartraj). Diş eti kanaması "normal" değil — iltihabın işareti. Asitli içecekleri (gazoz, meyve suyu) bardağın içinde pipetle içip sonra ağzı suyla çalkalamak minede aşınmayı azaltır. Dişleri kanla, baharatlı yemeklerle değil de yaşlanmayla sararıyorsa hekimle beyazlatma seçeneği konuşulabilir.',
     ],
   },
+  {
+    tag: 'kilo_alma',
+    patterns: [
+      'kilo almak istiyorum', 'nasıl kilo alırım', 'zayıfım kilo alamıyorum',
+      'çok zayıfım', 'kilo almak için ne yemeliyim', 'kilo alma önerisi',
+      'kas kazanmak', 'kas yapmak istiyorum', 'vücut geliştirme',
+      'ince olduğum için dert ediyorum', 'kilo almak zor', 'yesem de almıyorum',
+      'hızlı metabolizma', 'hiç kilo almıyorum', 'underweight',
+    ],
+    responses: [
+      'Sağlıklı kilo alma için: (1) günde 300–500 kcal fazla al (küçük ve sık öğünlerle), (2) her öğünde bol protein (yumurta, yoğurt, baklagil, et, balık), (3) sağlıklı yağlar ekle (fıstık ezmesi, avokado, zeytinyağı, ceviz), (4) haftada 2–3 kez direnç antrenmanı (kalori yağ değil kas olarak gitsin). Hedef haftada 0.25–0.5 kg artış.',
+      'Yoğun egzersiz yapmadan kilo almak zordur — kaslanmadan gelen kilo çoğunlukla yağ. Protein tozları (whey) pratik ek kaynak; her öğüne 1 yemek kaşığı fıstık ezmesi veya avokado eklemek kalorisiz hissettirir ama katkı sağlar. Tiroid ve hormon tahlili yaptırıp bir şey çıkmıyorsa strateji ve sabır gerekiyor. Diyetisyen yönlendirmesi bireysel plan için çok daha etkili.',
+    ],
+  },
+  {
+    tag: 'soguk_algınlıgı_grip',
+    patterns: [
+      'soğuk algınlığı', 'nezle', 'burnumu çekiyorum', 'hapşırıyorum',
+      'grip oldum', 'ateşim var', 'öksürüyorum', 'boğazım ağrıyor',
+      'hasta oldum', 'hasta hissediyorum', 'hastalandım',
+      'akmı var', 'burun akıntısı', 'tıkandı burnum', 'öksürük',
+      'kuru öksürük', 'balgamlı öksürük', 'bronşit',
+      'ne içmeliyim hasta olunca', 'iyileşmek için ne yapmalıyım',
+    ],
+    responses: [
+      'Soğuk algınlığında hızlanmak için: (1) çok sıvı (su, ıhlamur/zencefilli çay, az şekerli limonlu ılık su), (2) bol istirahat (vücudun 7+ saat uyku alırken en güçlü savunmasını yapar), (3) hafif sıcak yemekler (tavuk çorbası mucize değil ama anti-inflamatuar etkisi araştırılmış), (4) burun nemli tut — tuzlu su spreyi ya da buhar nefesi. Çoğu soğuk algınlığı 7–10 günde viral olarak geçer; antibiyotik bu durumda işe yaramaz.',
+      'Öksürüğü yatıştırmak için: bal (1 yaş üstü), ıhlamur + zencefil + limon çayı, havayı nemli tut (nemlendirici cihaz). Ateş 38.5°C üzerinde ve semptomlar 10 günden uzun sürüyorsa, nefes darlığı veya şiddetli göğüs ağrısı eşlik ediyorsa hekim. Çocuklarda 3 ay altı her ateş acil değerlendirme gerektirir.',
+    ],
+  },
+  {
+    tag: 'spor_beslenme',
+    patterns: [
+      'spordan önce ne yemeliyim', 'egzersiz öncesi beslenme',
+      'antrenman öncesi yemek', 'spordan sonra ne yemeliyim',
+      'egzersiz sonrası beslenme', 'antrenman sonrası yemek',
+      'spor sırasında ne içmeliyim', 'spor içeceği', 'enerji içeceği',
+      'kreatinin', 'bcaa', 'whey protein ne zaman içilmeli', 'protein tozu',
+      'spor takviyesi', 'pre workout', 'kas ağrısı egzersiz sonrası',
+    ],
+    responses: [
+      'Egzersiz öncesi (1–3 saat önce): sindirimi kolay karbonhidrat + orta protein. Örnek: yulaf + yoğurt, muz + fıstık ezmesi, tam buğday tost + yumurta. 30 dakika içindeyse çok hafif tut — muz veya hurma yeterli. Hidrasyona dikkat: antrenmandan 2 saat önce 500ml su iç.',
+      'Egzersiz sonrası (30–60 dk içinde): 20–30g protein + biraz karbonhidrat. Yoğurt + meyve, protein tozu + muz, yumurta + tam buğday ekmek. Protein tozu (whey) işe yarar ama zorunlu değil — yoğurt, peynir, yumurta da olur. BCAA çoğu insan için gereksiz (yeterli protein alınıyorsa). Kreatin ise araştırmalarla desteklenen, güvenli, güç ve toparlanmaya katkı sağlayan birkaç takviyeden biri.',
+    ],
+  },
+  {
+    tag: 'kilo_bmi',
+    patterns: [
+      'bmi nedir', 'vücut kitle indeksi', 'ideal kilo', 'ideal kilom ne olmalı',
+      'kaç kilo olmalıyım', 'kilom normal mi', 'şişman mıyım',
+      'obez miyim', 'fazla kiloluyum', 'kilo ölçümü', 'boy kilo oranı',
+    ],
+    responses: [
+      'BMI (Vücut Kitle İndeksi) = kilo(kg) / boy²(m). Örn. 70 kg 1.75 m → 70/3.0625 ≈ 22.9. Sınıflar: <18.5 zayıf, 18.5–24.9 normal, 25–29.9 fazla kilolu, ≥30 obez. Önemli sınır: BMI vücut yağını doğrudan ölçmez — sporcu kas kütlesinden dolayı yüksek çıkabilir. Bel çevresi (erkekte <94 cm, kadında <80 cm) genellikle sağlık riskini daha iyi gösterir.',
+      'İdeal kilo tek bir sayı değil, aralıktır. 70 kg erkek için değil, beden kompozisyonu (kas/yağ oranı), enerji düzeyi ve sağlık göstergeleri (kan basıncı, kan şekeri, kolesterol) birlikte değerlendirilir. BMI tek başına yeterli bir kriter değil; hekim veya diyetisyen değerlendirmesi daha doğru resim verir.',
+    ],
+  },
+  {
+    tag: 'zihin_saglik_genel',
+    patterns: [
+      'zihin sağlığı', 'mental sağlık nasıl korunur', 'kendimi iyi hissetmek',
+      'mutlu olmak', 'pozitif düşünmek', 'olumlu olmak',
+      'nefes almayı bilmek', 'farkındalık', 'şu an yaşamak',
+      'içsel huzur', 'kendini sevmek', 'öz güven', 'öz saygı',
+      'kendimi değersiz hissediyorum', 'kimse beni anlamıyor', 'yalnız hissediyorum',
+      'sosyal kaygı', 'utangaçlık', 'kendini ifade edememe',
+    ],
+    responses: [
+      'Zihin sağlığını korumak için günlük küçük uygulamalar: (1) sabah 5 dakika sessizce otur veya nefes egzersizi yap, (2) günde bir kez dışarı çık ve doğal ışık al, (3) günlük yüksek sesle kendine bir olumlu şey söyle, (4) gece yatmadan üç şükran yaz, (5) haftalık en az 1 anlamlı sosyal temas (kahve, yürüyüş, arama). Bunlar küçük ama araştırmalarla desteklenen ruh hali düzenleyiciler.',
+      'Kendini değersiz veya anlaşılmamış hissetmek zaman zaman herkeste olur; ama bu his haftalar boyunca devam ediyorsa ve günlük işleyişini bozuyorsa yalnız taşıman gerekmiyor. Bir psikolog veya güvenilir bir kişiyle konuşmak hem destek hem de perspektif sunar. Bu konuda Türkiye\'de TPD (Türk Psikologlar Derneği) üye listesi, online terapi platformları veya aile hekimi yönlendirmesiyle başlayabilirsin.',
+    ],
+  },
+  {
+    tag: 'saglik_genel_soru',
+    patterns: [
+      'sağlıklı yaşam nedir', 'sağlıklı olmak ne demek', 'sağlık için ne yapmalıyım',
+      'sağlıklı yaşam önerileri', 'iyi yaşam için öneriler',
+      'sağlıklı olmak nasıl', 'ne yaparsam sağlıklı olurum',
+      'günlük sağlık rutini', 'sabah rutini', 'akşam rutini',
+      'sağlıklı alışkanlıklar', 'günlük alışkanlıklar sağlık',
+      'yaşam tarzı değiştirmek', 'sağlıklı yaşama geçmek',
+      'nereden başlamalıyım', 'ilk adım ne olmalı',
+    ],
+    responses: [
+      'Sağlıklı yaşamın beş temel direği: (1) Beslenme — çeşitli, işlenmemiş, lif açısından zengin; (2) Hareket — haftada 150 dk orta şiddet aktivite; (3) Uyku — düzenli 7–9 saat; (4) Stres yönetimi — dinlenme, sosyal bağ, hobiler; (5) Toplumsal sağlık — anlamlı ilişkiler ve amaç hissi. Hepsini birden değiştirmeye çalışmak ezici olabilir. Hangisi en kötü durumda? Oradan başla.',
+      'Sabah rutini için 3 basit adım: (1) uyanır uyanmaz telefona bakma, 5 dakika sessizce otur veya nefes al; (2) büyük bir bardak su iç; (3) proteini olan bir kahvaltı yap. Akşam rutini: (1) yatmadan 1 saat önce ekranı azalt; (2) yarın için mini plan yap (3 madde); (3) minnet pratiği — bugün iyi giden 1 şeyi düşün. Bu altı alışkanlık hayatı değiştirmez ama doğru yönde başlangıç noktası olur.',
+    ],
+  },
+  {
+    tag: 'cilt_sac_tirnak',
+    patterns: [
+      'saçım dökülüyor', 'saç dökülmesi neden olur', 'saçlarım geliyor',
+      'tırnaklarım kırılıyor', 'tırnaklarım zayıf', 'cildim kötü',
+      'sivilcelerim çıkıyor', 'cilt problemim var', 'yağlı cilt',
+      'kuru cilt nemli nasıl tutulur', 'cildim soyuluyor',
+      'çatlak önlemek', 'selülit', 'cilt bakımı yapmalı mıyım',
+    ],
+    responses: [
+      'Cilt, saç ve tırnak kalitesi çoğunlukla iç beslenmenin yansıması. Yaygın eksiklikler: biotin (B7), demir, çinko, D vitamini, protein. Ferritin 50 altındaysa saç dökülmesi çok yaygın. Kan testi yaptırıp eksikse hekim eşliğinde takviye almak en etkili yol. Dışarıdan uygulama (pahalı şampuan, serum) altta yatan eksikliği gideremez.',
+      'Cilt için beslenme açısından en etkili şeyler: (1) bol su — doku nemini destekler; (2) omega-3 kaynakları (balık, ceviz, keten tohumu) — inflamasyonu azaltır; (3) C vitamini (meyve-sebze) — kolajen sentezi için şart; (4) işlenmiş şeker azaltma — akne ve cilt inflamasyonuyla bağlantılı; (5) dışarıda SPF 30+ güneş koruyucu — erken yaşlanmanın tek gerçek önleyici. Pahalı kremadan önce bu temelleri kur.',
+    ],
+  },
+  {
+    tag: 'terleme_koku',
+    patterns: [
+      'çok terliyorum', 'aşırı terleme', 'koltuk altı ter', 'ter kokusu',
+      'vücut kokusu', 'deodorant işe yaramıyor', 'terlemeyi azaltmak',
+      'hiperhidroz', 'gece terlemeleri', 'gece çok terliyorum',
+    ],
+    responses: [
+      'Aşırı terlemenin en yaygın sebepleri: hormonal değişimler (menopoz, tiroid), bazı ilaçlar, obezite, kafein-alkol fazlalığı ve stres. Deodorant (kokuyu maskeler) yerine antiperspirant (terlemeyi azaltır, alüminyum içerir) tercih et. Gece terlemeleri ile birlikte ateş, kilo kaybı, şişmiş lenf bezleri varsa hekim değerlendirmesi şart — bazı sistemik hastalıkların belirtisi olabilir.',
+      'Ter kokusu için: pamuklu, nefes alan giysi tercih et; düzenli duş + deodorant/antiperspirant; kırmızı et, sarımsak, soğan tüketimi kokuya katkı yapabilir; stress yönetimi (adrenalin-bazlı ter, apokrin bezlerden gelir, daha kokulu). Gece terlemeleri tek başına ayrı bir konu — uyku apnesi, tiroid ve hormonal bozuklukla bağlantılı olabilir, yalnız başına değerlendirme yetersiz.',
+    ],
+  },
+  {
+    tag: 'ne_ne_zaman_yemeli',
+    patterns: [
+      'sabah kahvaltı yapmalı mıyım', 'kahvaltı zorunlu mu', 'öğün sayısı',
+      'günde kaç öğün yenmeli', '3 öğün mü 5 öğün mü', 'ara öğün gerekli mi',
+      'gece yemek zararlı mı', 'gece geç yemek', 'uyumadan önce yemek',
+      'öğleden önce yemek', 'öğleden sonra yemek', 'saat kaçta yemek yemeli',
+      'ne zaman yesem', 'yemek saati önemli mi',
+    ],
+    responses: [
+      'Öğün sayısından çok günlük toplam kalori ve besin kalitesi önemli. 3 büyük öğün veya 5-6 küçük öğün — ikisi de çalışabilir, önemli olan açlık-tokluk döngüsünü yönetmek. Kahvaltıyı atlamak "zararlı" değil; ama kişi öğlen bunalıp yüksek kalorili yiyeceklere yükleniyorsa kahvaltı dengeleyici olur.',
+      'Gece geç yemek ile ilgili: saat kuralı değil, toplam kalori ve yemek sonrası aktivite önemli. Yatmadan 2-3 saat önce ağır yemekten kaçınmak sindirim ve uyku kalitesi için iyi. Hafif bir şey (yoğurt, 1-2 kare bitter çikolata, bir avuç yemiş) sorun yaratmaz. "Gece yediklerim iki katı yağa dönüşür" miti değil — kalori toplamlıdır.',
+    ],
+  },
+
   {
     tag: 'bilinmiyor',
     patterns: [

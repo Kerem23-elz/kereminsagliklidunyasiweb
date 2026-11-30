@@ -1,6 +1,6 @@
 import { pgTable, text, serial, timestamp, integer, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
-import { z } from "zod/v4";
+import { z } from "zod";
 
 // "Sağlıklı Yaşam ID" = kullanıcı tablosundaki serial id (kullanıcıya gösterilir).
 export const usersTable = pgTable("users", {
@@ -14,6 +14,8 @@ export const usersTable = pgTable("users", {
   // Kişiselleştirme için opsiyonel: yaş aralığı, hedefler, alerjiler vs.
   preferences: jsonb("preferences").$type<Record<string, unknown>>(),
   avatarDataUrl: text("avatar_data_url"), // base64 avatar
+  resetToken: text("reset_token"),
+  resetTokenExpiry: timestamp("reset_token_expiry", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 

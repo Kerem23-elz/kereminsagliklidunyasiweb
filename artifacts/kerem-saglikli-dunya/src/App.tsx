@@ -14,6 +14,7 @@ import { AuthProvider, useAuth } from '@/auth/auth-context';
 import { AuthPage } from '@/pages/auth-page';
 import { AccountPage } from '@/pages/account-page';
 import { AdminPage } from '@/pages/admin-page';
+import { ResetPasswordPage } from '@/pages/reset-password-page';
 
 const queryClient = new QueryClient();
 const instagram = 'https://www.instagram.com/kereminsagliklidunyasi';
@@ -360,6 +361,7 @@ function Router() {
       <Route path="/paylasim/:id" component={PostDetail} />
       <Route path="/giris"><Layout><AuthPage /></Layout></Route>
       <Route path="/kayit"><Layout><AuthPage initialMode="register" /></Layout></Route>
+      <Route path="/sifre-sifirla"><ResetPasswordPage /></Route>
       <Route path="/hesap"><Layout><AccountPage /></Layout></Route>
       <Route path="/admin"><Layout><AdminPage /></Layout></Route>
       <Route component={NotFoundPage} />

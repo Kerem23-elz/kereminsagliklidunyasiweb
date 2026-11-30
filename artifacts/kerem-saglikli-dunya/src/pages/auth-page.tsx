@@ -2,6 +2,20 @@ import { useState, useEffect, type FormEvent } from 'react';
 import { useLocation } from 'wouter';
 import { useAuth } from '@/auth/auth-context';
 
+function passwordStrength(pw: string): { level: 0 | 1 | 2 | 3; label: string; color: string } {
+  if (pw.length < 8) return { level: 0, label: '', color: '' };
+  let score = 0;
+  if (pw.length >= 12) score++;
+  if (/[A-Z]/.test(pw)) score++;
+  if (/[0-9]/.test(pw)) score++;
+  if (/[^A-Za-z0-9]/.test(pw)) score++;
+  if (score <= 1) return { level: 1, label: 'Zayıf', color: '#ef4444' };
+  if (score <= 2) return { level: 2, label: 'Orta', color: '#f59e0b' };
+  return { level: 3, label: 'Güçlü', color: '#22c55e' };
+}
+
+const KVKK_TEXT = `Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında kişisel verileriniz, hizmetin sunulması, iletişim ve güvenlik amaçlarıyla işlenecektir. Verileriniz üçüncü taraflarla paylaşılmaz, yurt dışına aktarılmaz; saklama süresi hesap aktif olduğu sürece devam eder. Kanun'un 11. maddesi kapsamında bilgi alma, düzeltme, silme ve itiraz haklarına sahipsiniz. Sorularınız için: iletisim@kereminsagliklidunyasi.com`;
+
 const GOOGLE_CLIENT_ID = (import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined) ?? '';
 
 declare global {
@@ -19,6 +33,8 @@ export function AuthPage({ initialMode = 'login' }: { initialMode?: 'login' | 'r
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [kvkkAccepted, setKvkkAccepted] = useState(false);
+  const [kvkkOpen, setKvkkOpen] = useState(false);
   const { loginEmail, registerEmail, loginGoogle } = useAuth();
   const [, setLocation] = useLocation();
 
@@ -59,6 +75,8 @@ export function AuthPage({ initialMode = 'login' }: { initialMode?: 'login' | 'r
     setConfirmPassword('');
     setError(null);
     setSuccess(null);
+    setKvkkAccepted(false);
+    setKvkkOpen(false);
     setLocation(nextMode === 'register' ? '/kayit' : '/giris');
   }
 
@@ -85,7 +103,8 @@ export function AuthPage({ initialMode = 'login' }: { initialMode?: 'login' | 'r
         await loginEmail(normalizedEmail, password);
       } else {
         if (password !== confirmPassword) throw new Error('Şifreler eşleşmiyor.');
-        await registerEmail(normalizedEmail, password, name.trim() || undefined);
+        if (!kvkkAccepted) throw new Error('KVKK Aydınlatma Metni\'ni onaylamanız zorunludur.');
+        await registerEmail(normalizedEmail, password, name.trim() || undefined, true);
       }
       setLocation('/hesap');
     } catch (err) {
@@ -131,10 +150,54 @@ export function AuthPage({ initialMode = 'login' }: { initialMode?: 'login' | 'r
               <input id="auth-password" type="password" autoComplete={mode === 'register' ? 'new-password' : 'current-password'} required minLength={8} value={password} onChange={e => setPassword(e.target.value)} placeholder="En az 8 karakter" data-testid="input-auth-password" />
             </div>
           )}
+          {mode === 'register' && password.length >= 8 && (() => {
+            const s = passwordStrength(password);
+            return (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: -8 }}>
+                <div style={{ flex: 1, height: 4, borderRadius: 2, background: '#e5e7eb', overflow: 'hidden' }}>
+                  <div style={{ width: `${(s.level / 3) * 100}%`, height: '100%', background: s.color, transition: 'width .2s, background .2s' }} />
+                </div>
+                <span style={{ fontSize: 12, color: s.color, minWidth: 40 }}>{s.label}</span>
+              </div>
+            );
+          })()}
           {mode === 'register' && (
             <div className="field">
               <label htmlFor="auth-confirm-password">Şifreyi tekrar gir</label>
               <input id="auth-confirm-password" type="password" autoComplete="new-password" required minLength={8} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="Şifreni tekrar gir" data-testid="input-auth-confirm-password" />
+            </div>
+          )}
+          {mode === 'register' && (
+            <div className="field" style={{ gap: 6 }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+                <input
+                  id="auth-kvkk"
+                  type="checkbox"
+                  checked={kvkkAccepted}
+                  onChange={e => setKvkkAccepted(e.target.checked)}
+                  required
+                  data-testid="checkbox-kvkk"
+                  style={{ marginTop: 2, flexShrink: 0, accentColor: '#22c55e', width: 16, height: 16 }}
+                />
+                <label htmlFor="auth-kvkk" style={{ fontSize: 13, lineHeight: 1.5, cursor: 'pointer' }}>
+                  <button
+                    type="button"
+                    onClick={() => setKvkkOpen(o => !o)}
+                    style={{ background: 'none', border: 'none', color: '#22c55e', cursor: 'pointer', textDecoration: 'underline', padding: 0, fontSize: 13 }}
+                    aria-expanded={kvkkOpen}
+                    aria-controls="kvkk-text"
+                  >
+                    KVKK Aydınlatma Metni
+                  </button>
+                  {' '}kapsamında kişisel verilerimin işlenmesini onaylıyorum.{' '}
+                  <span style={{ color: '#ef4444' }}>*</span>
+                </label>
+              </div>
+              {kvkkOpen && (
+                <div id="kvkk-text" role="region" aria-label="KVKK Aydınlatma Metni" style={{ background: 'var(--surface-2, #f8fafc)', border: '1px solid var(--border, #e2e8f0)', borderRadius: 8, padding: '12px 14px', fontSize: 12, lineHeight: 1.6, color: 'var(--text-2, #64748b)', marginTop: 6 }}>
+                  {KVKK_TEXT}
+                </div>
+              )}
             </div>
           )}
           {error && <p className="form-error" role="alert" data-testid="status-auth-error">{error}</p>}

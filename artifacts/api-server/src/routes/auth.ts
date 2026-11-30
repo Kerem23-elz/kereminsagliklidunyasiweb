@@ -21,12 +21,14 @@ const registerSchema = z.object({
   email: z.email(),
   password: z.string().min(8).max(200),
   name: z.string().min(2).max(80).optional(),
+  kvkkAccepted: z.literal(true, { errorMap: () => ({ message: "KVKK metnini onaylamanız zorunludur." }) }),
 });
 
 router.post("/auth/register", async (req, res): Promise<void> => {
   const parsed = registerSchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: "E-posta, isim veya şifre geçersiz." });
+    const kvkkError = parsed.error.issues.find(i => i.path.includes("kvkkAccepted"));
+    res.status(400).json({ error: kvkkError?.message ?? "E-posta, isim veya şifre geçersiz." });
     return;
   }
   const email = parsed.data.email.toLowerCase();
@@ -39,7 +41,7 @@ router.post("/auth/register", async (req, res): Promise<void> => {
     const passwordHash = await bcrypt.hash(parsed.data.password, 10);
     const [user] = await db
       .insert(usersTable)
-      .values({ email, name: parsed.data.name ?? null, passwordHash, authProvider: "email" })
+      .values({ email, name: parsed.data.name ?? null, passwordHash, authProvider: "email", kvkkAcceptedAt: new Date() })
       .returning();
     const sid = await createSession(user.id);
     setSessionCookie(res, sid);

@@ -15,7 +15,7 @@ type AuthContextValue = {
   loading: boolean;
   refresh: () => Promise<void>;
   loginEmail: (email: string, password: string) => Promise<void>;
-  registerEmail: (email: string, password: string, name?: string) => Promise<void>;
+  registerEmail: (email: string, password: string, name?: string, kvkkAccepted?: boolean) => Promise<void>;
   loginGoogle: (idToken: string) => Promise<void>;
   logout: () => Promise<void>;
   updateProfile: (patch: { name?: string; avatarDataUrl?: string | null; preferences?: Record<string, unknown> }) => Promise<void>;
@@ -59,11 +59,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }) as { user: AuthUser };
       setUser(data.user);
     },
-    async registerEmail(email, password, name) {
+    async registerEmail(email, password, name, kvkkAccepted) {
       const data = await jsonFetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, name }),
+        body: JSON.stringify({ email, password, name, kvkkAccepted: kvkkAccepted === true ? true : undefined }),
       }) as { user: AuthUser };
       setUser(data.user);
     },

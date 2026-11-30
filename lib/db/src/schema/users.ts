@@ -16,6 +16,7 @@ export const usersTable = pgTable("users", {
   avatarDataUrl: text("avatar_data_url"), // base64 avatar
   resetToken: text("reset_token"),
   resetTokenExpiry: timestamp("reset_token_expiry", { withTimezone: true }),
+  kvkkAcceptedAt: timestamp("kvkk_accepted_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 

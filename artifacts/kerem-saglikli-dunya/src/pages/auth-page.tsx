@@ -10,10 +10,11 @@ declare global {
   }
 }
 
-export function AuthPage() {
-  const [mode, setMode] = useState<'login' | 'register' | 'forgot'>('login');
+export function AuthPage({ initialMode = 'login' }: { initialMode?: 'login' | 'register' }) {
+  const [mode, setMode] = useState<'login' | 'register' | 'forgot'>(initialMode);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -21,6 +22,7 @@ export function AuthPage() {
   const { loginEmail, registerEmail, loginGoogle } = useAuth();
   const [, setLocation] = useLocation();
 
+  // Google Sign-In script yükle ve butonu bas.
   useEffect(() => {
     if (!GOOGLE_CLIENT_ID) return;
     const existing = document.getElementById('google-client');
@@ -52,6 +54,14 @@ export function AuthPage() {
     return () => clearInterval(timer);
   }, [loginGoogle, setLocation]);
 
+  function changeMode(nextMode: 'login' | 'register') {
+    setMode(nextMode);
+    setConfirmPassword('');
+    setError(null);
+    setSuccess(null);
+    setLocation(nextMode === 'register' ? '/kayit' : '/giris');
+  }
+
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     setError(null);
@@ -59,19 +69,24 @@ export function AuthPage() {
     setBusy(true);
     try {
       if (mode === 'forgot') {
-        const API = import.meta.env.VITE_API_URL as string | undefined ?? '';
+        const API = (import.meta.env.VITE_API_URL as string | undefined) ?? '';
         const res = await fetch(`${API}/api/auth/forgot-password`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email }),
+          body: JSON.stringify({ email: email.trim().toLowerCase() }),
         });
         const data = await res.json() as { message?: string; error?: string };
         if (!res.ok) throw new Error(data.error ?? 'Hata oluştu.');
         setSuccess(data.message ?? 'Sıfırlama linki gönderildi.');
         return;
       }
-      if (mode === 'login') await loginEmail(email, password);
-      else await registerEmail(email, password, name || undefined);
+      const normalizedEmail = email.trim().toLowerCase();
+      if (mode === 'login') {
+        await loginEmail(normalizedEmail, password);
+      } else {
+        if (password !== confirmPassword) throw new Error('Şifreler eşleşmiyor.');
+        await registerEmail(normalizedEmail, password, name.trim() || undefined);
+      }
       setLocation('/hesap');
     } catch (err) {
       setError((err as Error).message);
@@ -84,52 +99,68 @@ export function AuthPage() {
     <section className="auth-wrap container-wide" data-testid="page-auth">
       <div className="auth-card">
         {mode !== 'forgot' && (
-          <div className="auth-tabs" role="tablist">
-            <button type="button" role="tab" aria-selected={mode === 'login'} className={mode === 'login' ? 'active' : ''} onClick={() => { setMode('login'); setError(null); setSuccess(null); }} data-testid="tab-login">Giriş yap</button>
-            <button type="button" role="tab" aria-selected={mode === 'register'} className={mode === 'register' ? 'active' : ''} onClick={() => { setMode('register'); setError(null); setSuccess(null); }} data-testid="tab-register">Kayıt ol</button>
+          <div className="auth-tabs" role="tablist" aria-label="Hesap işlemi">
+            <button type="button" role="tab" aria-selected={mode === 'login'} className={mode === 'login' ? 'active' : ''} onClick={() => changeMode('login')} data-testid="tab-login">Giriş yap</button>
+            <button type="button" role="tab" aria-selected={mode === 'register'} className={mode === 'register' ? 'active' : ''} onClick={() => changeMode('register')} data-testid="tab-register">Kayıt ol</button>
           </div>
         )}
         <h1 className="page-heading" style={{ marginBottom: 6 }}>
-          {mode === 'forgot' ? 'Şifremi Unuttum' : 'Sağlıklı Yaşam ID'}
+          {mode === 'forgot' ? 'Şifremi Unuttum' : mode === 'register' ? 'Hesabını oluştur' : 'Sağlıklı Yaşam ID'}
         </h1>
         <p className="page-lede" style={{ marginBottom: 20 }}>
           {mode === 'forgot'
             ? 'E-posta adresini gir, şifre sıfırlama linki gönderelim.'
-            : 'Kişiye özel asistan, geçmiş sohbetler ve kaydın için bir hesap aç.'}
+            : mode === 'register'
+            ? 'Kişisel hesabını oluştur; sohbet geçmişin ve tercihlerin sana özel olarak saklansın.'
+            : 'Hesabına giriş yaparak sohbet geçmişine ve kayıtlı tercihlerine ulaş.'}
         </p>
         <form onSubmit={handleSubmit} className="auth-form" data-testid="form-auth">
           {mode === 'register' && (
             <div className="field">
               <label htmlFor="auth-name">Adın</label>
-              <input id="auth-name" value={name} onChange={e => setName(e.target.value)} placeholder="Adın (opsiyonel)" data-testid="input-auth-name" />
+              <input id="auth-name" autoComplete="name" value={name} onChange={e => setName(e.target.value)} placeholder="Adın (opsiyonel)" data-testid="input-auth-name" />
             </div>
           )}
           <div className="field">
             <label htmlFor="auth-email">E-posta</label>
-            <input id="auth-email" type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="ornek@eposta.com" data-testid="input-auth-email" />
+            <input id="auth-email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="ornek@eposta.com" data-testid="input-auth-email" />
           </div>
           {mode !== 'forgot' && (
             <div className="field">
               <label htmlFor="auth-password">Şifre</label>
-              <input id="auth-password" type="password" required minLength={8} value={password} onChange={e => setPassword(e.target.value)} placeholder="En az 8 karakter" data-testid="input-auth-password" />
+              <input id="auth-password" type="password" autoComplete={mode === 'register' ? 'new-password' : 'current-password'} required minLength={8} value={password} onChange={e => setPassword(e.target.value)} placeholder="En az 8 karakter" data-testid="input-auth-password" />
+            </div>
+          )}
+          {mode === 'register' && (
+            <div className="field">
+              <label htmlFor="auth-confirm-password">Şifreyi tekrar gir</label>
+              <input id="auth-confirm-password" type="password" autoComplete="new-password" required minLength={8} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="Şifreni tekrar gir" data-testid="input-auth-confirm-password" />
             </div>
           )}
           {error && <p className="form-error" role="alert" data-testid="status-auth-error">{error}</p>}
-          {success && <p className="form-success" role="status" style={{ color: '#22c55e', fontSize: 14, marginBottom: 8 }}>{success}</p>}
+          {success && <p style={{ color: '#22c55e', fontSize: 14, margin: 0 }} role="status">{success}</p>}
           <button type="submit" className="button-primary" disabled={busy} data-testid="button-auth-submit">
             {busy ? 'İşleniyor…' : mode === 'login' ? 'Giriş yap' : mode === 'register' ? 'Hesap oluştur' : 'Link Gönder'}
           </button>
         </form>
         {mode === 'login' && (
-          <p style={{ textAlign: 'center', marginTop: 8, fontSize: 14 }}>
-            <button type="button" className="link-btn" onClick={() => { setMode('forgot'); setError(null); setSuccess(null); }} style={{ background: 'none', border: 'none', color: '#22c55e', cursor: 'pointer', textDecoration: 'underline', padding: 0, fontSize: 14 }}>
+          <p style={{ textAlign: 'center', marginTop: -8, fontSize: 14 }}>
+            <button
+              type="button"
+              onClick={() => { setMode('forgot'); setError(null); setSuccess(null); }}
+              style={{ background: 'none', border: 'none', color: '#22c55e', cursor: 'pointer', textDecoration: 'underline', padding: 0, fontSize: 14 }}
+            >
               Şifremi unuttum
             </button>
           </p>
         )}
         {mode === 'forgot' && (
-          <p style={{ textAlign: 'center', marginTop: 8, fontSize: 14 }}>
-            <button type="button" onClick={() => { setMode('login'); setError(null); setSuccess(null); }} style={{ background: 'none', border: 'none', color: '#22c55e', cursor: 'pointer', textDecoration: 'underline', padding: 0, fontSize: 14 }}>
+          <p style={{ textAlign: 'center', marginTop: -8, fontSize: 14 }}>
+            <button
+              type="button"
+              onClick={() => { setMode('login'); setError(null); setSuccess(null); }}
+              style={{ background: 'none', border: 'none', color: '#22c55e', cursor: 'pointer', textDecoration: 'underline', padding: 0, fontSize: 14 }}
+            >
               ← Giriş sayfasına dön
             </button>
           </p>

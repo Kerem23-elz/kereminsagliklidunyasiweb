@@ -21,7 +21,7 @@ const registerSchema = z.object({
   email: z.email(),
   password: z.string().min(8).max(200),
   name: z.string().min(2).max(80).optional(),
-  kvkkAccepted: z.literal(true, { errorMap: () => ({ message: "KVKK metnini onaylamanız zorunludur." }) }),
+  kvkkAccepted: z.literal(true, { error: "KVKK metnini onaylamanız zorunludur." }),
 });
 
 router.post("/auth/register", async (req, res): Promise<void> => {

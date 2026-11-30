@@ -12,7 +12,8 @@ if (!connectionString) {
   );
 }
 
-export const pool = new Pool({ connectionString, ssl: { rejectUnauthorized: false } });
+const cleanUrl = connectionString.replace(/[?&]sslmode=[^&]*/g, "");
+export const pool = new Pool({ connectionString: cleanUrl, ssl: { rejectUnauthorized: false } });
 export const db = drizzle(pool, { schema });
 
 export * from "./schema";
